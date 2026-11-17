@@ -17,6 +17,7 @@ try:
 except ImportError:
     tetgen = None
 
+from repair_msh import repair_surface
 from validate_input import InputValidationError, read_input_geometry, validate_mesh
 
 
@@ -258,9 +259,21 @@ def convert_file(source, destination, args):
     else:
         mesh = geometry
         print("Input: existing triangle mesh; preserving its coordinates and face connectivity")
-    validate_mesh(mesh)
-    mesh.compute_vertex_normals()
-    write_mesh(mesh, destination, msh_type=args.msh_type, tet_max_volume=args.tet_max_volume)
+    try:
+        validate_mesh(mesh)
+        mesh.compute_vertex_normals()
+        write_mesh(mesh, destination, msh_type=args.msh_type, tet_max_volume=args.tet_max_volume)
+    except (InputValidationError, RuntimeError) as error:
+        if destination.suffix.lower() != ".msh":
+            raise
+        print(f"[REPAIR] {source.name}: {error}; trying PyMeshFix once", file=sys.stderr)
+        mesh = repair_surface(mesh, require_volume=args.msh_type == "volume")
+        mesh.compute_vertex_normals()
+        try:
+            write_mesh(mesh, destination, msh_type=args.msh_type, tet_max_volume=args.tet_max_volume)
+        except (InputValidationError, RuntimeError) as retry_error:
+            raise InputValidationError(f"MSH export still failed after PyMeshFix repair: {retry_error}") from retry_error
+        print(f"[REPAIRED] {source.name}: MSH export succeeded")
     print(f"Mesh: {len(mesh.vertices)} vertices, {len(mesh.triangles)} triangles")
     print(f"Watertight: {mesh.is_watertight()}")
     if destination.suffix.lower() == ".msh":

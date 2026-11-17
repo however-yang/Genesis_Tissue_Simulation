@@ -12,6 +12,7 @@ pointcloud_to_mesh/
   generate_demo.py         生成带法线的合成球面点云
   point_to_cloud_main.py   主程序：读取、预处理、法线、重建、导出、预览
   validate_input.py        输入几何验证，主程序自动调用
+  repair_msh.py            MSH 转换失败后的 PyMeshFix 表面修复
   format_config.toml      输入／输出路径与格式配置
   data/input/             输入点云
   data/output/            导出网格
@@ -75,7 +76,24 @@ format = "msh"
 
 ## 验证与跳过
 
-主程序自动调用 `validate_input.py`：已有网格检查有限坐标、三角形索引及退化面；体积 MSH 额外检查封闭性、边／顶点流形性和自交。纯点云先检查有效点数，重建后再检查表面。验证失败打印 `[SKIP] 文件名: 原因`，跳过该文件并继续后续文件；转换失败打印 `[FAILED]`，也继续处理。最后汇总成功、跳过和失败数量。已有文件的内容与几何保持原样。
+主程序自动调用 `validate_input.py`：已有网格检查有限坐标、三角形索引及退化面；体积 MSH 额外检查封闭性、边／顶点流形性和自交。纯点云先检查有效点数，重建后再检查表面。目标文件扩展名为 `.msh` 时，表面验证或四面体化失败会先尝试 PyMeshFix 修复一次，再重新验证并重试导出；修复失败打印 `[SKIP] 文件名: 原因`，继续后续文件。其他格式按原有验证规则处理。最后汇总成功、跳过和失败数量，原始输入文件保留。
+
+## MSH 失败修复
+
+`repair_msh.py` 使用 PyMeshFix 修补孔洞、退化面和自交，关闭其默认的“仅保留最大连通块”行为。修复可能改变表面几何、顶点数量与三角形连接关系，需要检查生成网格的形状是否适合仿真。通过检查的网格直接导出；修复无法替代缺失数据，也不能保证所有输入均可转换为 MSH。
+
+当 `format_config.toml` 的 `output.format = "msh"`，或命令行指定 `.msh` 输出时，主程序自动启用失败修复。当前配置若为 `obj`，修改为 `msh` 后即可启用，无需增加命令行参数。修复在独立进程中执行，每个文件最多 120 秒；超时或原生库崩溃时记录原因并跳过该文件。
+
+也可单独生成修复后的表面文件，再交给主程序转换：
+
+```powershell
+.\.venv\Scripts\python.exe pointcloud_to_mesh\repair_msh.py --input data\open.ply --output data\repaired.ply
+.\.venv\Scripts\python.exe pointcloud_to_mesh\point_to_cloud_main.py --input data\repaired.ply --output data\repaired.msh
+```
+
+依赖清单已加入 `pymeshfix>=0.18.1`。自动转换日志中的 `[REPAIR]` 表示开始修复，`[REPAIRED]` 表示修复后 MSH 导出成功。独立运行修复脚本时，`[REPAIRED]` 表示修复后的表面文件保存成功。
+
+## 独立验证
 
 可以独立运行验证程序，默认检查 `data/input` 中的 PLY，不生成输出：
 

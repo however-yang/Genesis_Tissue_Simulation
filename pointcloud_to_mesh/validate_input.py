@@ -31,8 +31,8 @@ def read_input_geometry(source, input_type="auto"):
     return cloud
 
 
-def validate_mesh(mesh, *, require_volume=False):
-    """Check triangle geometry and, for volume export, closed manifold topology."""
+def validate_mesh(mesh, *, require_volume=False, allow_degenerate=False):
+    """Check triangle geometry and topology, allowing degenerate faces as repair input when requested."""
     vertices = np.asarray(mesh.vertices)
     triangles = np.asarray(mesh.triangles)
     if len(vertices) == 0 or len(triangles) == 0:
@@ -41,10 +41,11 @@ def validate_mesh(mesh, *, require_volume=False):
         raise InputValidationError("Mesh vertex coordinates must be finite.")
     if triangles.min() < 0 or triangles.max() >= len(vertices):
         raise InputValidationError("Mesh triangle indices are outside the vertex array.")
-    corners = vertices[triangles]
-    areas = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)
-    if not np.isfinite(areas).all() or np.any(areas <= 0):
-        raise InputValidationError("The mesh contains degenerate triangles.")
+    if not allow_degenerate:
+        corners = vertices[triangles]
+        areas = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)
+        if not np.isfinite(areas).all() or np.any(areas <= 0):
+            raise InputValidationError("The mesh contains degenerate triangles.")
     if require_volume:
         reasons = []
         if not mesh.is_edge_manifold(allow_boundary_edges=True):

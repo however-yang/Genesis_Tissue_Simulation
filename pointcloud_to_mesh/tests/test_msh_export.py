@@ -124,20 +124,22 @@ class MeshExportTests(unittest.TestCase):
             self.run_cli(source, destination, "--method", "poisson", "--depth", "5")
             self.check_volume(meshio.read(destination))
 
-    def test_open_surface_is_rejected_for_volume_export(self):
+    def test_open_surface_is_repaired_for_volume_export(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            surface, _, faces = self.make_surface()
+            surface, points, faces = self.make_surface()
             surface.triangles = o3d.utility.Vector3iVector(faces[:-1])
-            source, destination = root / "open.ply", root / "invalid.msh"
+            source, destination = root / "open.ply", root / "repaired.msh"
             self.assertTrue(o3d.io.write_triangle_mesh(str(source), surface))
+            original = source.read_bytes()
             result = subprocess.run(
                 [sys.executable, str(SCRIPT), "--input", str(source), "--output", str(destination)],
                 capture_output=True, text=True, timeout=120,
             )
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("closed, manifold surface", result.stderr)
-            self.assertFalse(destination.exists())
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            volumes = self.check_volume(meshio.read(destination))
+            self.assertAlmostEqual(volumes.sum(), abs(np.linalg.det((points[1:] - points[0]).T)) / 6, places=9)
+            self.assertEqual(source.read_bytes(), original)
 
     def test_existing_ply_output_still_works(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -264,19 +266,20 @@ class MeshExportTests(unittest.TestCase):
             surface.triangles = o3d.utility.Vector3iVector(faces[:-1])
             self.assertTrue(o3d.io.write_triangle_mesh(str(input_root / "b_open.ply"), surface))
             original = {path.name: path.read_bytes() for path in input_root.iterdir()}
-            result = subprocess.run(
-                [sys.executable, str(SCRIPT), "--input", str(input_root), "--output", str(output_root)],
-                capture_output=True, text=True, timeout=120,
+            config = root / "format_config.toml"
+            config.write_text(
+                '[input]\npath = "input"\nformat = "ply"\n[output]\npath = "output"\nformat = "msh"\n',
+                encoding="utf-8",
             )
+            result = self.run_config_cli(config)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("[SKIP] a_sparse.ply", result.stderr)
-            self.assertIn("[SKIP] b_open.ply", result.stderr)
-            self.assertIn("open boundary edges", result.stderr)
             self.assertNotIn("Traceback", result.stderr)
-            self.assertIn("1 converted, 2 skipped, 0 failed; 3 total", result.stdout)
-            self.assertEqual({path.name for path in output_root.iterdir()}, {"z_valid.msh"})
-            volumes = self.check_volume(meshio.read(output_root / "z_valid.msh"))
-            self.assertAlmostEqual(volumes.sum(), abs(np.linalg.det((points[1:] - points[0]).T)) / 6, places=9)
+            self.assertIn("2 converted, 1 skipped, 0 failed; 3 total", result.stdout)
+            self.assertEqual({path.name for path in output_root.iterdir()}, {"b_open.msh", "z_valid.msh"})
+            for name in ("b_open.msh", "z_valid.msh"):
+                volumes = self.check_volume(meshio.read(output_root / name))
+                self.assertAlmostEqual(volumes.sum(), abs(np.linalg.det((points[1:] - points[0]).T)) / 6, places=9)
             for path in input_root.iterdir():
                 self.assertEqual(path.read_bytes(), original[path.name])
 
@@ -331,6 +334,70 @@ class MeshExportTests(unittest.TestCase):
             self.assertIn("non-manifold vertices", result.stderr)
             self.assertIn("self-intersections", result.stderr)
             self.assertIn("0 passed, 3 skipped", result.stdout)
+
+    def test_msh_repair_retains_separated_components(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _, points, faces = self.make_surface()
+            surface = o3d.geometry.TriangleMesh(
+                o3d.utility.Vector3dVector(np.vstack((points, points + [10, 0, 0]))),
+                o3d.utility.Vector3iVector(np.vstack((faces, faces[:-1] + 4))),
+            )
+            source, destination = root / "components.ply", root / "components.msh"
+            self.assertTrue(o3d.io.write_triangle_mesh(str(source), surface))
+            self.run_cli(source, destination)
+            volumes = self.check_volume(meshio.read(destination))
+            expected = abs(np.linalg.det((points[1:] - points[0]).T)) / 6
+            self.assertAlmostEqual(volumes.sum(), expected * 2, places=9)
+
+    def test_obj_export_preserves_open_surface(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            surface, _, faces = self.make_surface()
+            points = np.array([[0, 0, 0], [2, 0, 0], [0, 3, 0], [0, 0, 4]])
+            surface.vertices = o3d.utility.Vector3dVector(points)
+            surface.triangles = o3d.utility.Vector3iVector(faces[:-1])
+            source, destination = root / "open.ply", root / "open.obj"
+            self.assertTrue(o3d.io.write_triangle_mesh(str(source), surface))
+            self.run_cli(source, destination)
+            exported = o3d.io.read_triangle_mesh(str(destination))
+            corners = np.asarray(exported.vertices)[np.asarray(exported.triangles)]
+            np.testing.assert_array_equal(corners, points[faces[:-1]])
+            self.assertFalse(exported.is_watertight())
+
+    def test_surface_msh_repairs_degenerate_faces(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            surface, _, faces = self.make_surface()
+            surface.triangles = o3d.utility.Vector3iVector(np.vstack((faces, [[0, 0, 1]])))
+            source, destination = root / "degenerate.ply", root / "surface.msh"
+            self.assertTrue(o3d.io.write_triangle_mesh(str(source), surface))
+            self.run_cli(source, destination, "--msh-type", "surface")
+            exported = meshio.read(destination)
+            self.assertEqual(set(exported.cells_dict), {"triangle"})
+            self.assertEqual(len(exported.cells_dict["triangle"]), 4)
+            triangles = exported.points[exported.cells_dict["triangle"]]
+            areas = np.linalg.norm(np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]), axis=1)
+            self.assertTrue((areas > 0).all())
+
+    def test_irreparable_surface_is_skipped_without_replacing_existing_output(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            surface = o3d.geometry.TriangleMesh(
+                o3d.utility.Vector3dVector([[0, 0, 0], [1, 0, 0], [2, 0, 0]]),
+                o3d.utility.Vector3iVector([[0, 1, 2]]),
+            )
+            source, destination = root / "line.ply", root / "line.msh"
+            self.assertTrue(o3d.io.write_triangle_mesh(str(source), surface))
+            destination.write_text("previous output", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--input", str(source), "--output", str(destination)],
+                capture_output=True, text=True, timeout=120,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("[SKIP] line.ply", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+            self.assertEqual(destination.read_text(encoding="utf-8"), "previous output")
 
 
 if __name__ == "__main__":
