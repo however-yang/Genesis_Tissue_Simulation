@@ -193,7 +193,10 @@ def main():
     )
     parser.add_argument("--method", choices=("poisson", "bpa"), default="poisson")
     parser.add_argument("--voxel", type=float, default=0.0, help="Downsampling spacing, in the input coordinate unit.")
-    parser.add_argument("--denoise", action="store_true", help="Remove statistical outliers before reconstruction.")
+    parser.add_argument(
+        "--denoise", action=argparse.BooleanOptionalAction, default=True,
+        help="Remove statistical outliers before reconstruction (default: enabled; --no-denoise disables).",
+    )
     parser.add_argument("--depth", type=int, default=8, help="Poisson octree depth, usually 8-10.")
     parser.add_argument(
         "--trim-quantile", type=float, default=0.0, help="Poisson density trimming fraction, e.g. 0.01."

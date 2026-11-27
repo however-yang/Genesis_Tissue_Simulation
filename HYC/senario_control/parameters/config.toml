@@ -1,0 +1,81 @@
+# HYC 唯一数值配置：外部运动、组织兼容接口和 CUDA 打包共同读取。
+# 老师基础物理设置不在这里复制，仍由目录外兼容层提供。
+# 单位：位置/间隙 cm，角度 deg，角速度 deg/s，质量 kg。
+scene = "kidney"
+
+# HYC 新增设置 -> commands.Settings 的扩展字段 -> 组织接口 / CUDA 参数包。
+[hyc]
+tool_mass_kg = 0.02
+tool_drive_stiffness = 1200.0
+tool_drive_damping = 10.0
+tool_travel_fraction = 0.25
+jaw_mass_kg = 0.005
+jaw_drive_stiffness = 150.0
+jaw_drive_damping = 2.0
+jaw_speed_cm_s = 1.2
+jaw_opening_speed_multiplier = 4.0
+scissors_jaw_mass_kg = 0.005
+contact_radius_cm = 0.01
+grasper_guided = true
+scissors_guided = false
+
+# 通用关节缺省值，Python 类型不再保存另一份数值。
+[joint_defaults]
+origin_cm = [0.0, 0.0, 0.0]
+lower_deg = -90.0
+upper_deg = 90.0
+initial_deg = 0.0
+max_speed_deg_s = 90.0
+
+[instrument_defaults]
+base_position_cm = [0.0, 0.0, 0.0]
+base_quaternion_xyzw = [0.0, 0.0, 0.0, 1.0]
+
+# 共用腕部配置 -> 两把器械。器械自己的同名关节小节可覆盖它。
+[joints.roll]
+axis = [1.0, 0.0, 0.0]
+lower_deg = -180.0
+upper_deg = 180.0
+
+[joints.pitch]
+axis = [0.0, -1.0, 0.0]
+origin_cm = [0.91, 0.0, 0.0]
+max_speed_deg_s = 60.0
+
+[joints.yaw]
+axis = [0.0, 0.0, 1.0]
+origin_cm = [0.91, 0.0, 0.0]
+max_speed_deg_s = 60.0
+
+[joints.opening]
+axis = [0.0, 0.0, 1.0]
+lower_deg = 0.0
+max_speed_deg_s = 45.0
+
+# 底座位置表示 Roll 铰点。加载配置不执行运动。
+[grasper]
+base_position_cm = [-3.466, 8.838, 0.0]
+base_quaternion_xyzw = [0.632455532, -0.316227766, -0.316227766, 0.632455532]
+jaw_length_cm = 1.99
+max_gap_cm = 1.0
+shaft_length_cm = 4.0
+
+[grasper.opening]
+initial_deg = 20.0
+# upper_deg 由 max_gap_cm 与 jaw_length_cm 推导，不重复保存。
+
+[scissors]
+base_position_cm = [1.13669, 3.6968, 4.02825]
+base_quaternion_xyzw = [-0.430459, 0.560986, 0.560986, 0.430459]
+jaw_length_cm = 1.305
+shaft_length_cm = 6.0
+
+[scissors.opening]
+upper_deg = 79.99980510293632
+initial_deg = 79.9998
+# max_gap_cm 由 upper_deg 与 jaw_length_cm 推导，不重复保存。
+
+# 外部运动测试台的布局/采样参数；--native-layout 使用上面的器械底座位姿。
+[external_scene]
+dt_s = 0.016666666666666666
+parallel_base_positions_cm = [[-2.0, 2.0, 2.0], [-2.0, -2.0, 2.0]]
