@@ -146,6 +146,8 @@ class ExternalScene:
         self.figure.canvas.mpl_connect("scroll_event", self.zoom_view)
 
     def reset_motion(self):
+        if self.bridge is not None:
+            self.bridge.close()
         grasper, scissors = Grasper(self.config.grasper), Scissors(self.config.scissors)
         if not self.native_layout:
             grasper.set_base_pose(self.layout.parallel_base_positions_cm[0], self.layout.parallel_base_quaternion_xyzw)
@@ -287,7 +289,8 @@ class ExternalScene:
 
     def toggle_cutting(self, event=None):
         self.playback = False
-        self.bridge.submit({"is_cutting": not self.bridge.scissors.is_cutting})
+        pending = self.bridge.input_context.pending_snapshot.get("is_cutting", self.bridge.scissors.is_cutting)
+        self.bridge.submit({"is_cutting": not pending})
         self.message.set_text("Cut flag staged for the next step. The ring is a visual reference only.")
         self.figure.canvas.draw_idle()
 
@@ -364,6 +367,7 @@ class ExternalScene:
     def close(self, event=None):
         self.running = False
         self.timer.stop()
+        self.bridge.close()
 
     def show(self):
         self.timer.start()

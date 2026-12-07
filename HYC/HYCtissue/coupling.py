@@ -14,6 +14,7 @@ from HYC.senario_control.instrument_control.instruments import Grasper, Scissors
 from HYC.senario_control.instrument_control.joints import scissors_frame
 from HYC.senario_control.instrument_control.smoothing import interpolate
 from HYC.senario_control.instrument_driver.motion_bridge import MotionBridge
+from HYC.senario_control.instrument_driver.input import input_motion
 from HYC.senario_control.motion_feedback import stage_start
 from HYC.senario_control.parameters.scene import load_config, resolve_settings
 from HYC.senario_control.parameters.cuda_input import build_scene_input
@@ -89,6 +90,7 @@ class HycTissueBackend(CudaJointAdapter):
     def __init__(self, grid, settings, config, instruments, dll_path):
         self.instruments = instruments
         self.hyc_initialized = False
+        self.frame_started = False
         super().__init__(grid, settings, dll_path, config=config,
                          initial_command=JointCommand(instruments[0].pose(), instruments[1].pose(), False))
 
@@ -147,10 +149,12 @@ class HycTissueBackend(CudaJointAdapter):
     def step_hyc(self, commands):
         if self.closed:
             raise RuntimeError('HYC tissue session is closed')
+        self.frame_started = False
         self.check('LCS_HYC_Submit', commands)
         try:
             ramp = min(1.0, (self.tick + 1) * self.settings.dt / .5)
             self.check('LCS_SetGravity', 0, -9.81 / .01 * ramp, 0)
+            self.frame_started = True
             self.check('LCS_Step', self.settings.dt)
             self.check('LCS_Finalize')
             if self.settings.contact_refine_passes:
@@ -158,7 +162,7 @@ class HycTissueBackend(CudaJointAdapter):
             self.tick += 1
             observation = self.observe()
             controls, substeps = self.controls()
-        except RuntimeError:
+        except Exception:
             self.close()
             raise
         return observation, controls, substeps
@@ -203,8 +207,8 @@ class CoupledSession:
             self.driver = MotionBridge(self.grasper, self.scissors)
             self.step_count = 0
             self.frame = CoupledFrame(0, 0.0, 'initial', self.initial_substeps, controls, observation, self.native.surface())
-        except (RuntimeError, ValueError):
-            self.native.close()
+        except Exception:
+            self.close()
             raise
 
     def _sync(self, controls, observation):
@@ -217,33 +221,39 @@ class CoupledSession:
         self.grasper.observe(observation.hinge, observation.jaw_gap)
         self.scissors.observe(observation.scissors.hinge, observation.scissors.gap)
 
-    def submit(self, payload):
+    @property
+    def input_context(self):
         if self.native.closed:
             raise RuntimeError('HYC tissue session is closed')
-        self.driver.submit(payload)
+        return self.driver.input_context
+
+    def submit(self, payload):
+        return input_motion(self, payload)
 
     def step(self, payload=None, *, stage='external', include_surface=True):
         if self.native.closed:
             raise RuntimeError('HYC tissue session is closed')
         # Input updates base/targets once. Device HYC owns ALL joint advance calls.
-        pending = {name: dict(section) for name, section in self.driver._commands.items()}
-        pending_cutting = self.driver._cutting
-        old_cutting = self.scissors.is_cutting
+        context = self.input_context
+        pending, motion = context.snapshot(), self.driver.capture_motion()
+        self.native.frame_started = False
         try:
-            self.driver.apply_inputs(payload, dt_s=self.settings.dt)
+            self.driver.apply_inputs(payload, dt_s=self.settings.dt, consume=False)
             commands = instrument_commands((self.grasper, self.scissors))
             observation, controls, substeps = self.native.step_hyc(commands)
-        except (ValueError, RuntimeError):
-            if not self.native.closed:
-                self._sync(self.frame.controls, self.frame.observation)
-                self.scissors.set_cutting(old_cutting)
-                self.driver._commands = pending
-                self.driver._cutting = pending_cutting
+            self._sync(controls, observation)
+            step_count = self.step_count + 1
+            frame = CoupledFrame(step_count, step_count * self.settings.dt, stage, substeps,
+                                 controls, observation, self.native.surface() if include_surface else None)
+            context.consume()
+        except Exception:
+            if self.native.frame_started or self.native.closed:
+                self.close()
+            else:
+                self.driver.restore_motion(motion)
+                context.restore(pending)
             raise
-        self._sync(controls, observation)
-        self.step_count += 1
-        self.frame = CoupledFrame(self.step_count, self.step_count * self.settings.dt, stage, substeps,
-                                  controls, observation, self.native.surface() if include_surface else None)
+        self.step_count, self.frame = step_count, frame
         return self.frame
 
     def endpoint_payload(self, command):
@@ -295,6 +305,8 @@ class CoupledSession:
         return self.frame
 
     def close(self):
+        if hasattr(self, 'driver'):
+            self.driver.close()
         if self.native is not None:
             self.native.close()
 

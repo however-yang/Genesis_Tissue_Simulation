@@ -18,7 +18,7 @@ from HYC.teacher_dependencies.endoscopic_tissue.native_backend import Settings
 from HYC.teacher_dependencies.endoscopic_tissue.rendering import EndoscopicView
 from HYC.senario_control.instrument_control import Grasper, Scissors, load_config
 from HYC.senario_control.parameters import HYC_CONFIG_PATH
-from HYC.senario_control.external_io import load_sequence
+from HYC.senario_control.external_io import load_sequence, validate_sequence
 from HYC.senario_control.external_io.paths import MOTION_SAMPLE_INPUT_PATH
 from HYC.senario_control.instrument_driver import MotionBridge
 from HYC.senario_control.external_io.motion_input import ANGLE_FIELDS, finite_number
@@ -119,10 +119,7 @@ def main():
     dt_s = finite_number(sequence["dt_s"], "dt_s")
     if dt_s <= 0 or not sequence["stages"]:
         parser.error("Input requires a positive dt_s and at least one stage")
-    for stage in sequence["stages"]:
-        if isinstance(stage["steps"], bool) or not isinstance(stage["steps"], int) or stage["steps"] <= 0:
-            parser.error("Each stage requires a positive integer steps value")
-        bridge.prepare(stage["input"])
+    sequence = validate_sequence(sequence, configs=bridge.input_context.configs)
     view = TeacherMotionView(bridge)
     window = "HYC Python motion | Genesis"
     if args.snapshot is None:

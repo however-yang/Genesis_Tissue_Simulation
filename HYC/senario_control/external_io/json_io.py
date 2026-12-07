@@ -24,10 +24,17 @@ def _reject_constant(value):
     raise ValueError(f"Non-finite JSON number: {value}")
 
 
+def decode_json(text):
+    """Decode JSON text using the same strict rules as file input."""
+    if not isinstance(text, str):
+        raise ValueError("JSON input must be text")
+    return json.loads(text.lstrip("\ufeff"), object_pairs_hook=_unique_object, parse_constant=_reject_constant)
+
+
 def read_json(path):
     """接受 UTF-8/BOM 文件，拒绝重复字段及 NaN/Infinity。"""
     with resolve_input_path(path).open(encoding="utf-8-sig") as source:
-        return json.load(source, object_pairs_hook=_unique_object, parse_constant=_reject_constant)
+        return decode_json(source.read())
 
 
 def to_json_value(value):

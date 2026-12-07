@@ -16,6 +16,7 @@ from HYC.senario_control.external_io.motion_input import (
     ANGLE_FIELDS, BASE_FIELDS, VELOCITY_FIELDS, finite_number, finite_vector, normalize_motion_input,
 )
 from HYC.senario_control.external_io.motion_output import build_motion_snapshot
+from HYC.senario_control.instrument_driver.input import InputContext, input_motion
 
 
 class MotionBridge:
@@ -31,35 +32,49 @@ class MotionBridge:
             raise ValueError("Pass an existing Grasper and Scissors instance")
         self.grasper = grasper
         self.scissors = scissors
-        self._commands = {"grasper": {}, "scissors": {}}
-        self._cutting = None
+        self.input_context = InputContext({"grasper": grasper.config, "scissors": scissors.config})
 
     def prepare(self, payload):
         """外部 I/O 校验后合并待执行命令；此处只管理驱动的持续命令状态。"""
-        normalized = normalize_motion_input(payload, instruments={"grasper": self.grasper, "scissors": self.scissors})
-        commands = {name: dict(section) for name, section in self._commands.items()}
-        for name in ("grasper", "scissors"):
-            section = normalized.get(name, {})
-            for pose_field, velocity_field in zip(BASE_FIELDS, VELOCITY_FIELDS):
-                if pose_field in section:
-                    commands[name].pop(velocity_field, None)
-                if velocity_field in section:
-                    commands[name].pop(pose_field, None)
-            commands[name].update(section)
-        return commands, normalized.get("is_cutting", self._cutting)
+        commands, cutting, _ = self.input_context.preview(payload)
+        return commands, cutting
 
     def submit(self, payload):
         """Stage valid input; existing instrument coordinates remain unchanged until step."""
-        self._commands, self._cutting = self.prepare(payload)
+        return input_motion(self, payload)
+
+    def capture_motion(self):
+        """Checkpoint caller-owned state before a frame, without evaluating FK."""
+        return tuple((instrument.base.copy(), tuple((joint.angle_deg, joint.target_deg, joint.velocity_deg_s)
+                     for joint in instrument.joints), instrument.feedback)
+                     for instrument in (self.grasper, self.scissors)), self.scissors.is_cutting
+
+    def restore_motion(self, state):
+        """Restore a pre-frame Python checkpoint; this never rolls back native physics."""
+        instruments, cutting = state
+        for instrument, (base, joints, feedback) in zip((self.grasper, self.scissors), instruments):
+            instrument.base[:] = base
+            for joint, values in zip(instrument.joints, joints):
+                joint.angle_deg, joint.target_deg, joint.velocity_deg_s = values
+            instrument.feedback = feedback
+        self.scissors.set_cutting(cutting)
 
     def step(self, payload=None, *, dt_s: float):
         """Update both instruments once using the caller's timestep, with no internal loop or clock."""
-        self.apply_inputs(payload, dt_s=dt_s)
-        self.grasper.advance(dt_s)
-        self.scissors.advance(dt_s)
-        return self.snapshot()
+        pending, motion = self.input_context.snapshot(), self.capture_motion()
+        try:
+            self.apply_inputs(payload, dt_s=dt_s, consume=False)
+            self.grasper.advance(dt_s)
+            self.scissors.advance(dt_s)
+            result = self.snapshot()
+            self.input_context.consume()
+            return result
+        except Exception:
+            self.restore_motion(motion)
+            self.input_context.restore(pending)
+            raise
 
-    def apply_inputs(self, payload=None, *, dt_s: float):
+    def apply_inputs(self, payload=None, *, dt_s: float, consume=True):
         """Consume input and integrate the commanded base without advancing joint coordinates.
 
         A coupled physics session calls this once per outer frame, then advances its
@@ -68,7 +83,21 @@ class MotionBridge:
         dt_s = finite_number(dt_s, "dt_s")
         if dt_s <= 0:
             raise ValueError("dt_s must be positive")
-        commands, cutting = self.prepare({} if payload is None else payload)
+        pending, motion = self.input_context.snapshot(), self.capture_motion()
+        try:
+            if payload is not None:
+                input_motion(self, payload)
+            self._apply_pending(dt_s)
+            if consume:
+                self.input_context.consume()
+        except Exception:
+            self.restore_motion(motion)
+            self.input_context.restore(pending)
+            raise
+
+    def _apply_pending(self, dt_s):
+        commands = self.input_context.pending_snapshot
+        cutting = commands.get("is_cutting")
         prepared = []
         for name, instrument in (("grasper", self.grasper), ("scissors", self.scissors)):
             section = commands[name]
@@ -94,10 +123,12 @@ class MotionBridge:
             instrument.set_joint_targets(**targets)
         if cutting is not None:
             self.scissors.set_cutting(cutting)
-        self._commands = {name: {field: value for field, value in section.items() if field in VELOCITY_FIELDS}
-                          for name, section in commands.items()}
-        self._cutting = None
 
     def snapshot(self):
         """通过 external_io 读取统一运动输出，不推进器械。"""
+        self.input_context.require_open()
         return build_motion_snapshot(self.grasper, self.scissors)
+
+    def close(self):
+        """Invalidate input handles, without changing caller-owned instruments."""
+        self.input_context.close()

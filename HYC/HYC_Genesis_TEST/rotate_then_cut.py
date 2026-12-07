@@ -12,6 +12,7 @@ import numpy as np
 import cv2
 
 from HYC.senario_control.external_io import load_sequence, write_json
+from HYC.test_scenarios import scenario_path
 from HYC.HYCtissue.coupled_view import CoupledView
 from HYC.HYCtissue.coupling import CoupledSession
 from HYC.HYCtissue.grid import to_genesis
@@ -319,8 +320,8 @@ def main():
                 initial_command = grasp_stages[-1].command
                 completed = run_tissue_stages(session, display, result, grasp_stages, phase="grasping")
             if args.phase in ("both", "rotation"):
-                filename = "grasped_rotation.json" if args.grasp_first else "rotation.json"
-                rotation_input = (Path(__file__).parent / "inputs" / filename if args.rotation_input is None
+                case = "grasped-rotation" if args.grasp_first else "rotation"
+                rotation_input = (scenario_path(case) if args.rotation_input is None
                                   else args.rotation_input.resolve())
                 if completed:
                     completed = rotate(session, display, result, rotation_input, grasped=args.grasp_first)

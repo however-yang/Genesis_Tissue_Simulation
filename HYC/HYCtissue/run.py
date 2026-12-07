@@ -9,6 +9,7 @@ import numpy as np
 
 from HYC.HYCtissue.coupling import CoupledSession
 from HYC.HYCtissue.coupled_view import CoupledView
+from HYC.senario_control.external_io import load_sequence
 
 
 def frame_record(frame):
@@ -29,12 +30,12 @@ def frame_record(frame):
 
 
 def input_sequence(session, path, steps):
-    sequence = json.loads(path.read_text(encoding='utf-8'))
+    sequence = load_sequence(path, configs=session.input_context.configs)
     if not np.isclose(sequence['dt_s'], session.settings.dt, rtol=1e-6, atol=0):
         raise ValueError('JSON dt_s must match the tissue session dt; resample the sequence first')
+    if not sequence['stages']:
+        raise ValueError('Input sequence needs at least one stage')
     for stage in sequence['stages']:
-        if isinstance(stage['steps'], bool) or not isinstance(stage['steps'], int) or stage['steps'] <= 0:
-            raise ValueError('Each JSON stage requires a positive integer steps')
         session.submit(stage['input'])
         for _ in range(stage['steps']):
             if steps is not None and session.step_count >= steps:
@@ -42,18 +43,20 @@ def input_sequence(session, path, steps):
             yield session.step(stage=stage['name'])
 
 
-def draw_frame(view, frame, selected, *, demo=False):
+def draw_frame(view, frame, selected, *, demo=False, playback_state=None):
     view.update_frame(frame)
     image, _ = view.render()
-    return annotate_frame(image, frame, selected, demo=demo)
+    return annotate_frame(image, frame, selected, demo=demo, playback_state=playback_state)
 
 
-def annotate_frame(image, frame, selected, *, demo=False):
+def annotate_frame(image, frame, selected, *, demo=False, playback_state=None):
     lines = [f'HYC + tissue | {frame.stage} | step {frame.step} | {frame.time_s:.3f}s',
              f'1/2 select ({selected}) | SPACE pause | N step | R reset | ESC quit',
              'WASD base XY | [ ] base Z | J/L roll | I/K pitch | U/O yaw | Z/X jaws | C cut']
     if demo:
         lines = [lines[0], 'Sequence playback | SPACE pause/resume | ESC quit']
+        if playback_state is not None:
+            lines[1] = f'{playback_state} | SPACE play/pause | N single step | ESC quit'
     for state in frame.controls:
         angles = '/'.join(f'{value:.1f}' for value in state.angles_deg)
         lines.append(f'{state.name}: R/P/Y/O={angles} deg | gap={state.actual_gap_cm:.3f} cm')
@@ -71,16 +74,17 @@ def manual_input(session, key, selected):
                'u': ('yaw_deg', 2, -5), 'o': ('yaw_deg', 2, 5),
                'z': ('opening_deg', 3, -5), 'x': ('opening_deg', 3, 5)}
     if key in translations:
-        pending = session.driver._commands[selected].get('base_position_cm', instrument.base[:3, 3])
+        pending = session.input_context.pending_snapshot[selected].get('base_position_cm', instrument.base[:3, 3])
         return {selected: {'base_position_cm': (np.array(pending)+translations[key]).tolist()}}
     if key in changes:
         name, index, delta = changes[key]
         joint = instrument.joints[index]
-        pending = session.driver._commands[selected].get(name, joint.target_deg)
+        pending = session.input_context.pending_snapshot[selected].get(name, joint.target_deg)
         value = float(np.clip(pending+delta, joint.config.lower_deg, joint.config.upper_deg))
         return {selected: {name: value}}
     if key == 'c':
-        return {'is_cutting': not session.scissors.is_cutting}
+        pending = session.input_context.pending_snapshot.get('is_cutting', session.scissors.is_cutting)
+        return {'is_cutting': not pending}
     return None
 
 

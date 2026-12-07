@@ -15,8 +15,9 @@ class MotionViewer:
         cv2.namedWindow(self.window, cv2.WINDOW_NORMAL)
         cv2.resizeWindow(self.window, 960, 720)
 
-    def draw(self, frame, *, playback=False):
-        cv2.imshow(self.window, draw_frame(self.view, frame, self.selected, demo=playback))
+    def draw(self, frame, *, playback=False, playback_state=None):
+        cv2.imshow(self.window, draw_frame(self.view, frame, self.selected,
+                                         demo=playback, playback_state=playback_state))
 
     def is_open(self, key):
         return key != 27 and cv2.getWindowProperty(self.window, cv2.WND_PROP_VISIBLE) >= 1
@@ -31,8 +32,39 @@ class MotionViewer:
                     break
         return self.is_open(key)
 
-    def hold(self):
-        self.draw(self.driver.frame, playback=True)
+    def play(self, frames, *, autoplay=False):
+        """Show the current frame first; only consume frames on Space or N.
+
+        Pass a lazy iterator (such as a generator of driver.step() calls).
+        Return True on completion, False when the window is closed or Esc is pressed.
+        N pauses playback and advances exactly one frame. Pausing never calls step.
+        """
+        frames = iter(frames)
+        running = autoplay
+        self.draw(self.driver.frame, playback=True,
+                  playback_state="PLAYING" if running else "PAUSED")
+        while True:
+            key = cv2.waitKey(max(1, round(self.driver.dt_s * 1000)) if running else 30) & 255
+            if not self.is_open(key):
+                return False
+            if key == 32:
+                running = not running
+                self.draw(self.driver.frame, playback=True,
+                          playback_state="PLAYING" if running else "PAUSED")
+            single_step = key in (ord("n"), ord("N"))
+            if single_step:
+                running = False
+            if running or single_step:
+                try:
+                    frame = next(frames)
+                except StopIteration:
+                    self.draw(self.driver.frame, playback=True, playback_state="FINISHED")
+                    return True
+                self.draw(frame, playback=True,
+                          playback_state="PLAYING" if running else "PAUSED")
+
+    def hold(self, *, playback_state=None):
+        self.draw(self.driver.frame, playback=True, playback_state=playback_state)
         while self.is_open(cv2.waitKey(30) & 255):
             pass
 

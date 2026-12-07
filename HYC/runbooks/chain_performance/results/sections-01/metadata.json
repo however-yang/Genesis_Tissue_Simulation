@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "scene": "kidney",
+  "case": "hold_no_cut",
+  "frames": 30,
+  "warmup": 12,
+  "profile": "sections",
+  "python": "3.11.15 (main, Mar 24 2026, 22:57:51) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "dll_path": "C:\\Simulation_Study\\HYC\\HYCtissue\\native\\bin\\LiverCudaSim.dll",
+  "dll_sha256": "6cc2f6c1765d858c15bc3fcae6540b237dcd891ffac8eff601b7601266ce5591",
+  "config_path": "C:\\Simulation_Study\\HYC\\senario_control\\parameters\\config.toml",
+  "config_sha256": "70f0db8e54f5f8effd1ceb938112cf42c8b51494c7181003980cdaf6b5a59166",
+  "instrumentation": "Python wrappers plus optional native profiling; no solver changes",
+  "limitations": [
+    "short initial hold; no acquired-grasp/twist/cut performance coverage",
+    "no rendering or UI timing",
+    "surface read and JSON encoding are sampled separately each frame",
+    "section profiling bypasses some captured graph execution; diagnostic totals are not production timing"
+  ],
+  "initialization_ms": 2954.2183,
+  "dt_s": 0.03333333333333333,
+  "substeps": 3,
+  "contact_model": 2,
+  "contact_refine_passes": 8,
+  "nodes": 354200,
+  "initial_native_substeps": 3,
+  "initial_surface_triangles": 35416,
+  "grasper_guided": true,
+  "scissors_guided": false,
+  "final_native_substeps": 129,
+  "final_user_step": 42
+}

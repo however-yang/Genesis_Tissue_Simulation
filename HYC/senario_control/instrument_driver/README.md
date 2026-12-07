@@ -2,22 +2,27 @@
 
 驱动接收外部已有的夹爪、剪刀实例和每一步的时间间隔，更新空间位置、朝向和关节状态。
 器械创建、配置加载、时钟及动作调度由外部负责。这里没有场景管理实现。
-输入协议校验和输出快照由 [external_io](../external_io/README.md) 统一提供；本目录保留持续指令管理及单步运动执行。
+输入统一由 `input_motion(receiver, payload)` 校验、合并和暂存，`InputContext` 持有持续指令；输出快照由 [external_io](../external_io/README.md) 提供。输入和时间推进分开。
 
 ```text
 instrument_driver/
-├── motion_bridge.py  绑定已有实例、调用 I/O 校验、管理指令并计算单步更新
-├── __init__.py       MotionBridge 导入入口
+├── input.py          input_motion、InputContext、InputReceipt；统一输入规则与待执行状态
+├── motion_bridge.py  绑定已有实例、消费统一输入并计算单步更新
+├── __init__.py       统一输入与 MotionBridge 导入入口
 └── README.md         输入格式和职责说明
 ```
 
 ## 接口
 
 ```python
-from HYC.senario_control.instrument_driver import MotionBridge
+from HYC.senario_control.instrument_driver import MotionBridge, input_motion
 
 # grasper and scissors are existing instances supplied by the caller.
 driver = MotionBridge(grasper=grasper, scissors=scissors)
+
+# 暂存不改变器械，也不推进时间；外部函数可直接返回这个字典。
+receipt = input_motion(driver, {"grasper": {"pitch_deg": 10.0}})
+state = driver.step(dt_s=0.01)
 
 # The caller invokes this once for each fixed external timestep.
 state = driver.step({
@@ -54,12 +59,15 @@ state = driver.step({
 ## 调用职责
 
 - `MotionBridge(grasper, scissors)`：绑定已有实例，保留其当前状态。
-- `submit(input)`：校验并暂存指令，不改变器械状态。
+- `input_motion(receiver, payload)`：接受字典或严格 JSON 文本，原子暂存并返回 InputReceipt。
+- `submit(input)`：统一输入函数的兼容包装，返回同一提交回执。
 - `step(input, dt_s=...)`：每次只执行一个外部时间步。
 - `step(dt_s=...)`：应用暂存指令，或继续已有速度和关节目标。
 - `snapshot()`：返回关节状态、底座与部件位姿、间隙及杆体端点。
 
-`prepare()` 委托 `external_io.normalize_motion_input()` 校验，`snapshot()` 委托 `external_io.build_motion_snapshot()` 生成快照。JSON 文件读写使用 `external_io.load_sequence()` / `write_json()`。
+`prepare()` 保留为无副作用的校验/合并预览，规则与统一输入相同。`step()` 没有新输入时不重复规范化待执行命令。
+`input_context.pending_snapshot` 提供独立只读的待执行字段；暂停时键盘增量和切割切换基于这份快照累积。
+`close()` 使旧输入上下文失效，不改变调用方器械。`snapshot()` 委托 `external_io.build_motion_snapshot()`；JSON 文件使用 `load_sequence()` / `write_json()`。
 
 两把器械的输入和本步位置、旋转变化先完成校验，再写入实例。
 返回的数据可序列化为 JSON，输出不包含内部计时或步数。

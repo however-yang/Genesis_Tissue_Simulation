@@ -11,6 +11,10 @@ ALIASES = {
     'HYC_Genesis_TEST': 'HYC.HYC_Genesis_TEST',
     'HYC_Kidney_TEST': 'HYC.HYC_Kidney_TEST',
 }
+ALIASES.update({
+    f'HYC.legacy_entries.{name}': canonical
+    for name, canonical in tuple(ALIASES.items()) if '.' not in name
+})
 
 
 class _AliasLoader(importlib.abc.Loader):
@@ -39,7 +43,7 @@ class _AliasLoader(importlib.abc.Loader):
 class _AliasFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, path=None, target=None):
         for old, new in ALIASES.items():
-            if fullname.startswith(old + '.'):
+            if fullname == old or fullname.startswith(old + '.'):
                 canonical = new + fullname[len(old):]
                 source_spec = importlib.util.find_spec(canonical)
                 if source_spec is None:
@@ -54,8 +58,13 @@ class _AliasFinder(importlib.abc.MetaPathFinder):
         return None
 
 
-def alias_package(name):
-    """Used only by the old package's tiny __init__.py; avoids duplicate classes/state."""
+def install_aliases():
+    """Register forwarding after HYC is imported; no global Python path changes."""
     if not any(isinstance(finder, _AliasFinder) for finder in sys.meta_path):
         sys.meta_path.insert(0, _AliasFinder())
+
+
+def alias_package(name):
+    """Used only by the old package's tiny __init__.py; avoids duplicate classes/state."""
+    install_aliases()
     sys.modules[name] = importlib.import_module(ALIASES[name])

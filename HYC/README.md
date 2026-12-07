@@ -2,24 +2,30 @@
 
 HYC 的输入、配置、Python 运动、CUDA 运动、组织耦合、Genesis 显示、测试和结果集中在本目录。老师原项目仍在 `C:/Simulation_Study/endoscopic_tissue`；HYC 实际运行读取这里的老师依赖副本。
 
+当前运动的逐层调用、状态含义及测试命令见 [运动全链路调用说明](docs/motion_call_chain.md)。
+
+2026-12-06：HYC 与老师 v5 的入口、器械指令、DLL、状态和显示差异见[入口归一化评估](docs/entry_normalization_assessment.md)，分阶段整合见[归一化 Runbook](runbooks/entry_normalization_runbook.md)。目标是 HYC 单一物理会话接老师显示并复用 UI；当前只完成文档设计，新组合入口和新版工具迁移尚未实施，现有入口保持原行为。
+
 ```text
 HYC/
 ├── senario_control/       HYC 场景控制与组织适配层
 │   ├── external_io/       输入校验、JSON 读写、inputs/outputs
 │   ├── parameters/        唯一 HYC 数值配置 config.toml
 │   ├── instrument_control/  关节、位姿、纯 Python 运动
-│   ├── instrument_driver/   MotionBridge 单步输入消费
+│   ├── instrument_driver/   input_motion 统一暂存、MotionBridge 单步消费
 │   └── HYC_TEST/          纯运动测试、显示入口、独立 CUDA 测试
 ├── HYC_External_Driver/   外部 API、标准输入、JSON 回放与键盘入口
+├── test_scenarios/        8 份现用 JSON 场景、--case 命令行入口与调用说明
+├── legacy_entries/        集中的旧包初始化转发和兼容启动脚本
 ├── HYCtissue/            HYC/组织原生耦合、独立 DLL、Genesis 显示与资产
 ├── native/vendor/cuda/HYC_movecontrol/  独立 HYC CUDA 运动模块
 ├── HYC_Genesis_TEST/      Genesis 链路、相机、旋转后切割测试及结果
 ├── HYC_Kidney_TEST/       肾脏测试、输入与结果
 ├── teacher_dependencies/  老师依赖副本，与 HYC 参数分开
-├── flowcharts/           原有架构图与预览
+├── flowcharts/           历史架构图的归档索引
 ├── tests/                目录独立性、兼容及依赖完整性检查
-├── verification/         本次整理的验证记录
-├── archive/              迁移前的构建缓存与历史说明
+├── verification/         当前检查入口与最近整理验证
+├── archive/              统一历史归档：旧源码快照、构建、报告、结果和架构图
 ├── paths.py              原 HYC 文件路径的兼容映射
 └── compat.py             原 Python 导入入口的薄转发
 ```
@@ -28,7 +34,7 @@ HYC/
 
 ```mermaid
 flowchart TD
-    A[JSON / 字典 / 标准输入 / 键盘] --> B[external_io 校验]
+    A[外部函数 / 字典 / JSON / 标准输入 / 键盘] --> B[input_motion 校验合并暂存]
     B --> C[HYC_External_Driver]
     P[parameters/config.toml] --> C
     C --> D{运行模式}
@@ -55,10 +61,10 @@ flowchart TD
 & '.\.venv\Scripts\python.exe' -B -m HYC.HYC_External_Driver
 
 # 纯 Python 运动回放
-& '.\.venv\Scripts\python.exe' -B -m HYC.HYC_External_Driver --mode python --input HYC/HYC_External_Driver/example_motion.json
+& '.\.venv\Scripts\python.exe' -B -m HYC.test_scenarios --mode python --case external-motion
 
 # 实际组织耦合，前三帧，无窗口
-& '.\.venv\Scripts\python.exe' -B -m HYC.HYC_External_Driver --headless --input HYC/HYC_External_Driver/example_motion.json --steps 3
+& '.\.venv\Scripts\python.exe' -B -m HYC.test_scenarios --headless --case smoke --steps 3
 
 # 固定相机肾脏场景入口
 & '.\.venv\Scripts\python.exe' -B -m HYC.HYC_Kidney_TEST
@@ -85,6 +91,7 @@ Genesis、NumPy、SciPy、OpenCV 等框架仍使用项目 Python 环境，CUDA �
 ## 原入口兼容
 
 原 `HYCtissue`、`HYC_External_Driver`、`HYC_Genesis_TEST`、`HYC_Kidney_TEST` 和 `endoscopic_tissue.senario_control` 导入名保留薄转发。实现与类型均加载自 HYC，原位置不保留第二套参数或计算逻辑。
+2026-12-04 将工作区根目录的四组初始化与启动兼容文件集中到 [legacy_entries](legacy_entries/README.md)。导入 HYC 后，旧导入名在本进程内自动转发；旧顶层导入优先的程序需将 legacy_entries 加入 PYTHONPATH，具体命令见该目录说明。
 
 原 HYC 配置和输入路径通过加载器映射到新位置。直接使用 `open()` 等系统文件接口时，应使用新路径。历史结果、原始输入文件内容和 DLL 均已保留；旧构建缓存只归档，不作为新构建目录使用。
 
@@ -99,4 +106,4 @@ cmake --build HYC/HYCtissue/native/build --config Release
 
 独立运动测试的 CMake 入口是 `senario_control/HYC_TEST/cuda_movecontrol`，`HYC_PYTHON` 可指定解释器。构建产物仅写入 HYC。
 
-来源与迁移前哈希见 [migration_manifest.csv](migration_manifest.csv)，验证结果见 [verification](verification/README.md)。迁移日期：2026-11-27。
+来源与迁移前哈希见 [migration_manifest.csv](migration_manifest.csv)，当前检查见 [verification](verification/README.md)，历史版本和旧结果统一在 [archive](archive/README.md)。目录迁移日期：2026-11-27；统一归档日期：2026-12-02。

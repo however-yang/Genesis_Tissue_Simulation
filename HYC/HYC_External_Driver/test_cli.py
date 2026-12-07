@@ -5,12 +5,41 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from HYC.HYC_External_Driver.cli import main
+from HYC.HYC_External_Driver import ExternalMotionDriver
 
 
 class ExternalCommandLineTests(unittest.TestCase):
+    def test_window_receives_unconsumed_frames_and_feedback_records_only_steps(self):
+        def make_driver(**kwargs):
+            return ExternalMotionDriver(mode="python", dt_s=1 / 30)
+
+        viewer = Mock()
+        viewer.is_open.return_value = True
+        with TemporaryDirectory() as temporary:
+            output = Path(temporary) / "feedback.jsonl"
+
+            def play(frames, *, autoplay):
+                self.assertFalse(autoplay)
+                self.assertEqual(create.call_args.args[0].frame.step, 0)
+                self.assertEqual(output.read_text(encoding="utf-8"), "")
+                self.assertEqual([frame.step for frame in frames], [1, 2])
+                return True
+
+            viewer.play.side_effect = play
+            with patch("HYC.HYC_External_Driver.cli.ExternalMotionDriver", side_effect=make_driver), \
+                    patch("HYC.HYC_External_Driver.cli.MotionViewer", return_value=viewer) as create, \
+                    redirect_stdout(StringIO()):
+                self.assertEqual(main(["--case", "external-motion", "--steps", "2",
+                                       "--output", str(output)]), 0)
+            self.assertEqual([json.loads(line)["step"] for line in output.read_text(encoding="utf-8").splitlines()],
+                             [1, 2])
+        viewer.play.assert_called_once()
+        viewer.hold.assert_called_once_with(playback_state="FINISHED")
+        viewer.close.assert_called_once()
+
     def test_stdin_advances_one_frame_per_command(self):
         source = StringIO('{"grasper": {"pitch_deg": 10}}\n\n{}\n')
         output = StringIO()

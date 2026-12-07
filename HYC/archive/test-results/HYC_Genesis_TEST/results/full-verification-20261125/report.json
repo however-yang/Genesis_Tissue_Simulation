@@ -1,0 +1,102 @@
+{
+  "mode": "full",
+  "scene": "wall",
+  "started_at": "2026-11-25T23:15:58.664734+08:00",
+  "python": "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+  "config_path": "C:\\Simulation_Study\\endoscopic_tissue\\senario_control\\parameters\\config.toml",
+  "config_sha256": "70f0db8e54f5f8effd1ceb938112cf42c8b51494c7181003980cdaf6b5a59166",
+  "dll_path": "C:\\Simulation_Study\\HYCtissue\\native\\bin\\LiverCudaSim.dll",
+  "dll_sha256": "6cc2f6c1765d858c15bc3fcae6540b237dcd891ffac8eff601b7601266ce5591",
+  "status": "passed",
+  "error": null,
+  "stages": [
+    {
+      "name": "python",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "endoscopic_tissue.senario_control.HYC_TEST.test_motion_bridge",
+        "endoscopic_tissue.senario_control.HYC_TEST.test_external_io",
+        "endoscopic_tissue.senario_control.HYC_TEST.test_parameters",
+        "endoscopic_tissue.senario_control.HYC_TEST.test_cuda_scene_input",
+        "-v"
+      ],
+      "return_code": 0,
+      "duration_s": 2.875,
+      "log": "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\python.log"
+    },
+    {
+      "name": "cuda_coupling",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "HYCtissue.test_coupling",
+        "-v"
+      ],
+      "return_code": 0,
+      "duration_s": 5.125,
+      "log": "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\cuda_coupling.log"
+    },
+    {
+      "name": "genesis_chain",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "HYCtissue.run",
+        "--scene",
+        "wall",
+        "--headless",
+        "--input",
+        "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\smoke_input.json",
+        "--steps",
+        "3",
+        "--output",
+        "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\coupled",
+        "--snapshot",
+        "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\coupled\\scene.png"
+      ],
+      "return_code": 0,
+      "duration_s": 13.95299999999952,
+      "log": "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\genesis_chain.log"
+    },
+    {
+      "name": "feedback",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "HYC_Genesis_TEST.verify_result",
+        "--output",
+        "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\coupled",
+        "--config",
+        "C:\\Simulation_Study\\endoscopic_tissue\\senario_control\\parameters\\config.toml",
+        "--scene",
+        "wall",
+        "--steps",
+        "3"
+      ],
+      "return_code": 0,
+      "duration_s": 1.1880000000001019,
+      "log": "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\feedback.log"
+    },
+    {
+      "name": "contact_cutting",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "HYCtissue.validate_contact",
+        "--output",
+        "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\contact"
+      ],
+      "return_code": 0,
+      "duration_s": 59.26599999999962,
+      "log": "C:\\Simulation_Study\\HYC_Genesis_TEST\\results\\full-verification-20261125\\contact_cutting.log"
+    }
+  ]
+}

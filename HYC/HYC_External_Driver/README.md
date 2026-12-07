@@ -6,6 +6,26 @@
 
 默认不保存任何文件或截图；只有显式传入 `--output` 才保存 JSONL 反馈。
 
+原有 JSON 场景已集中到 [test_scenarios](/C:/Simulation_Study/HYC/test_scenarios/README.md)。使用 `python -m HYC.test_scenarios --list-cases` 列表，`--case` 选择后由回放器调用统一 input_motion；本页旧 --input 路径仍兼容。
+
+## 统一输入与外部函数直连
+
+```python
+from HYC.HYC_External_Driver import ExternalMotionDriver, input_motion
+
+def controller(frame):
+    return {"grasper": {"pitch_deg": 10.0}, "is_cutting": False}
+
+with ExternalMotionDriver(mode="coupled", scene="wall-traction") as driver:
+    receipt = input_motion(driver, controller(driver.frame))
+    frame = driver.step(include_surface=False)
+```
+
+输入函数只暂存，不改变实际角/位姿或原生子步。字典走内存路径，JSON 文本使用严格解析；两者共享范围、互斥与原子提交规则。
+`submit(payload)` 和 `step(payload)` 保持兼容。外层驱动、CoupledSession 与 MotionBridge 共享同一个 InputContext。
+关闭/重置后旧上下文失效；物理开始后的故障停止会话，防止把已执行的子步重复播放。
+自动回调注册和跨线程队列属于可选后续功能；当前使用显式调用方循环。
+
 ## 在 VS Code 中直接启动
 
 打开项目 `C:\Simulation_Study`，选择解释器 `C:\Simulation_Study\.venv\Scripts\python.exe`，
@@ -20,7 +40,8 @@
 
 窗口操作：`1/2` 选择器械，空格运行/暂停，`N` 单步，`R` 重置，`Esc` 退出。
 `W/A/S/D` 平移底座，`[/]` 调整 Z，`J/L` 调整 Roll，`I/K` 调整 Pitch，`U/O` 调整 Yaw，
-`Z/X` 开合，`C` 切割许可。JSON 回放模式支持空格暂停/继续、Esc 退出，回放完成后保留最后画面。
+`Z/X` 开合，`C` 切割许可。JSON 回放从第 0 帧暂停，支持 N 单步、空格播放/暂停、Esc 退出，回放完成后保留最后画面；--autoplay 自动开始。点击画面并切换到英文输入后再使用 N。
+直接函数调用命令与第 60 帧问题的检查结果见 [运动播放检查记录](/C:/Simulation_Study/HYC/docs/motion_playback_check.md)。
 拍摄相机使用场景中老师的默认设置。
 
 ## 在自己的 Python 程序中调用

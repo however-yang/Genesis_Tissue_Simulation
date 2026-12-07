@@ -1,6 +1,6 @@
 # HYC 单步驱动测试
 
-唯一默认配置为 [parameters/config.toml](../parameters/config.toml)。外部场景、组织入口和 CUDA 打包统一使用 `HYC_CONFIG_PATH`；旧路径名称继续兼容。输入 JSON 和默认运行输出已集中到 [external_io](../external_io/README.md) 的 inputs/outputs；本目录保留测试入口和历史结果。
+唯一默认配置为 [parameters/config.toml](../parameters/config.toml)。外部场景、组织入口和 CUDA 打包统一使用 `HYC_CONFIG_PATH`；旧路径名称继续兼容。输入 JSON 和默认运行输出已集中到 [external_io](../external_io/README.md) 的 inputs/outputs；本目录保留测试入口，旧结果已统一移入 [archive](../../archive/README.md)。
 
 ## 复用老师场景验证 Python 显示
 

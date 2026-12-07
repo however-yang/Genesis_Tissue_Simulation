@@ -1,6 +1,6 @@
 # HYC 外部输入与输出
 
-本目录统一处理外部运动指令的格式校验、JSON 轨迹读取、运动状态快照和结果保存。参数数值仍在 [parameters/config.toml](../parameters/config.toml)，运动执行由 [MotionBridge](../instrument_driver/README.md) 负责，组织求解由 `SimulationInterface` 和原生接口负责。
+本目录提供共享格式校验、严格 JSON 解析、轨迹预检、状态快照和结果保存。正式运动输入通过 [input_motion](../instrument_driver/input.py) 统一校验、合并和暂存；参数数值仍在 [parameters/config.toml](../parameters/config.toml)，MotionBridge 消费输入，CoupledSession 将目标交给原生组织求解。
 
 ```text
 external_io/
@@ -10,18 +10,18 @@ external_io/
 ├── sequence.py       dt_s / stages 轨迹加载与校验
 ├── motion_output.py  器械快照、录制元数据格式
 ├── json_io.py        严格 JSON 读取、CPU 数据转换与文件保存
-├── inputs/
-│   ├── sample_inputs.json          原有 180 步运动样例
-│   └── external_scene_inputs.json  三维场景回放样例
 └── outputs/          默认运行输出，生成的文件不加入 Git
 ```
+
+原有输入 JSON 已集中到 [HYC/test_scenarios](/C:/Simulation_Study/HYC/test_scenarios/README.md)，INPUT_ROOT 与默认输入常量指向该目录；旧文件路径保持读取兼容。
 
 ## 当前调用路径
 
 ```mermaid
 flowchart TD
     A[外部字典或 inputs/*.json] --> B[external_io 校验和读取]
-    B --> C[调用方调度 MotionBridge.submit / step]
+    B --> U[input_motion 校验合并暂存]
+    U --> C[调用方调度 MotionBridge / CoupledSession.step]
     P[parameters/config.toml] --> I[调用方创建 Grasper / Scissors]
     I --> C
     C --> D[instrument_control 单步运动计算]
@@ -32,7 +32,8 @@ flowchart TD
     T[组织求解器返回的 CPU Observation] --> G
 ```
 
-`run_inputs.py`、`external_scene.py`、`teacher_scene.py` 使用这里的轨迹读取入口。`MotionBridge.prepare()` 调用输入校验，`MotionBridge.snapshot()` 调用输出快照。计时、步数、持续速度命令和动作调度保留在驱动或调用方。
+`run_inputs.py`、`external_scene.py`、`teacher_scene.py` 和 HYCtissue 回放使用共享轨迹预检；后一阶段非法时第一帧之前拒绝。
+文件与标准输入文本使用同一严格 JSON 规则；直接字典输入不进行 JSON 编解码。持续命令由 InputContext 持有，计时与调度仍由驱动或调用方负责。
 
 ## 输入接口
 
@@ -100,6 +101,6 @@ JSON 读取接受 UTF-8 和 BOM，拒绝重复键及 NaN/Infinity。文件保存
 - 外部三维场景默认读取 `inputs/external_scene_inputs.json`，输出 `outputs/external_motion.json`。
 - `--input` 和 `--output` 可以指定其他文件。
 - 两个原有 `HYC_TEST` 输入路径通过 `read_json()` / `load_sequence()` 映射到新位置；直接用系统文件接口读取旧路径需要更新路径。
-- 已有 `HYC_TEST/results` 历史结果保留原处；图像仍由渲染入口的 `--snapshot` 参数保存。
+- 已有 `HYC_TEST/results` 历史结果已集中到 [archive/test-results/HYC_TEST](../../archive/test-results/HYC_TEST/results/)；新图像仍由渲染入口的 `--snapshot` 参数保存。
 
 当前提供字典和本地 JSON 文件接口，未新增网络、串口服务或组织物理耦合。

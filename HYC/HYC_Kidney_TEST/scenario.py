@@ -10,6 +10,7 @@ import numpy as np
 
 from HYC.senario_control.external_io import load_sequence, write_json
 from HYC.HYC_External_Driver import ExternalMotionDriver
+from HYC.test_scenarios import scenario_path
 from HYC.HYC_Genesis_TEST.rotate_then_cut import ScenarioResult, cut, rotate, run_tissue_stages
 
 from HYC.HYC_Kidney_TEST.fixed_view import FixedKidneyDisplay
@@ -29,7 +30,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--headless", action="store_true", help="Run without a window; no images are saved")
     parser.add_argument("--phase", choices=("grasp", "rotation", "full"), default="full")
-    parser.add_argument("--rotation-input", type=Path, default=Path(__file__).parent / "inputs/twist.json")
+    parser.add_argument("--rotation-input", type=Path, default=scenario_path("kidney-twist"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     now = datetime.now(timezone(timedelta(hours=8)))

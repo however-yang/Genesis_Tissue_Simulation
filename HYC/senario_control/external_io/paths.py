@@ -1,9 +1,9 @@
 """外部输入样例和输出位置；参数默认值仍由 parameters/config.toml 管理。"""
 from pathlib import Path
-from HYC.paths import resolve_hyc_path
+from HYC.paths import TEST_SCENARIO_ROOT, resolve_hyc_path
 
 IO_ROOT = Path(__file__).resolve().parent
-INPUT_ROOT = IO_ROOT / "inputs"
+INPUT_ROOT = TEST_SCENARIO_ROOT
 OUTPUT_ROOT = IO_ROOT / "outputs"
 MOTION_SAMPLE_INPUT_PATH = INPUT_ROOT / "sample_inputs.json"
 EXTERNAL_SCENE_INPUT_PATH = INPUT_ROOT / "external_scene_inputs.json"

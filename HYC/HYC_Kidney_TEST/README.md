@@ -44,7 +44,7 @@ rem 夹持后进行三个自由度的往返扭动，停止在剪切之前
 - 观察目标：`(0.003, 0.000, 0.034)` m。
 - FOV：43°；Genesis 世界坐标，Z 轴向上。
 
-扭动输入为 `inputs/twist.json`，可通过 `--rotation-input` 替换；其 `dt_s` 必须匹配组织的固定步长。
+扭动输入为 `HYC/test_scenarios/twist.json`，可通过 `--rotation-input` 替换；其 `dt_s` 必须匹配组织的固定步长。旧 inputs/twist.json 通过读取接口兼容映射到新文件。
 该文件只定义旋转阶段，夹持与剪切由原有肾脏动作序列提供。
 不创建 `.cmd` 文件，不保存截图。只保存 `run.log`、`grasping.jsonl`、`rotation.jsonl`、
 `cutting.jsonl`（完整流程）和 `summary.json`，默认每次创建新的 `results/kidney-<时间>/`。
@@ -61,4 +61,4 @@ rem 夹持后进行三个自由度的往返扭动，停止在剪切之前
 - 固定相机检查和阶段内存渲染通过；240 帧扭动中，两瓣夹爪尖端均在相机视野内。
 - 没有生成图片或 CMD 文件。
 
-结果保存在 `results/verification-20261127/summary.json`。断裂计数表示真实剪切响应，未据此判断组织完全切离。
+旧结果已归档到 [verification-20261127/summary.json](../archive/test-results/HYC_Kidney_TEST/results/verification-20261127/summary.json)。新运行仍写入本目录 results/。断裂计数表示真实剪切响应，未据此判断组织完全切离。

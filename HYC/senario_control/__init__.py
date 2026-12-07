@@ -18,6 +18,7 @@ __all__ = (
     "Grasper", "Scissors", "RevoluteJoint", "JointState", "JointConfig", "InstrumentConfig", "ScenarioConfig",
     "MotionConfig", "InstrumentPose", "InstrumentFeedback", "JointCommand", "JointTargets", "load_config",
     "joint_transition",
+    "input_motion", "InputContext", "InputReceipt",
 )
 
 
@@ -28,4 +29,6 @@ def __getattr__(name):
         return getattr(import_module(".kidney", __name__), name)
     if name in ("stage_start", "drive_command"):
         return getattr(import_module(".motion_feedback", __name__), name)
+    if name in ("input_motion", "InputContext", "InputReceipt"):
+        return getattr(import_module(".instrument_driver", __name__), name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

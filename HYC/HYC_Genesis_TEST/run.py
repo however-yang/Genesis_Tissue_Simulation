@@ -14,6 +14,7 @@ from HYC.senario_control.external_io import read_json, write_json
 from HYC.senario_control.parameters import HYC_CONFIG_PATH
 from HYC.senario_control.parameters.scene import load_config, resolve_settings
 from HYC.senario_control.parameters.paths import resolve_config_path
+from HYC.test_scenarios import scenario_path
 
 
 @dataclass
@@ -99,7 +100,7 @@ def main():
             run_stage("cuda_coupling", ["-m", "unittest", "HYC.HYCtissue.test_coupling", "-v"], output, report)
             input_path = output / "smoke_input.json" if args.input is None else args.input.resolve()
             if args.input is None:
-                sequence = read_json(Path(__file__).parent / "inputs/smoke.json")
+                sequence = read_json(scenario_path("smoke"))
                 config = replace(load_config(config_path), scene=args.scene)
                 sequence["dt_s"] = resolve_settings(config).dt
                 sequence["stages"][0]["steps"] = args.steps

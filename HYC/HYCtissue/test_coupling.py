@@ -7,6 +7,7 @@ import numpy as np
 from HYC.teacher_dependencies.endoscopic_tissue.native_backend import NativeTissue
 from HYC.senario_control.instrument_control.instruments import ArticulatedInstrument
 from HYC.HYCtissue.coupling import CoupledSession, instrument_commands
+from HYC.senario_control.instrument_driver import input_motion
 
 
 class CouplingTests(unittest.TestCase):
@@ -69,6 +70,65 @@ class CouplingTests(unittest.TestCase):
                 np.testing.assert_allclose(after.actual_hinge_cm, before.actual_hinge_cm, rtol=0, atol=1e-6)
             frame = session.step()
             self.assertEqual(frame.native_substeps-reset.native_substeps, session.settings.substeps)
+        self.assertFalse(NativeTissue.active_session)
+
+    def test_external_receiver_shares_context_and_reset_invalidates_old_handle(self):
+        from HYC.HYC_External_Driver import ExternalMotionDriver
+        with ExternalMotionDriver(mode='coupled', scene='wall') as driver:
+            context = driver.input_context
+            self.assertIs(context, driver.session.input_context)
+            self.assertIs(context, driver.session.driver.input_context)
+            initial = driver.frame
+            input_motion(driver, '{"grasper":{"pitch_deg":10,"linear_velocity_cm_s":[1,0,0]},"is_cutting":false}')
+            states, count = driver.session.native.controls()
+            self.assertEqual(count, initial.native_substeps)
+            np.testing.assert_array_equal(states[0].angles_deg, initial.controls[0].angles_deg)
+            with patch.object(ArticulatedInstrument, 'advance', side_effect=AssertionError('Python advanced')):
+                frame = driver.step(include_surface=False)
+            self.assertEqual(frame.native_substeps-initial.native_substeps, driver.session.settings.substeps)
+            driver.session.reset()
+            self.assertIsNot(driver.input_context, context)
+            with self.assertRaises(RuntimeError):
+                context.snapshot()
+            self.assertEqual(driver.input_context.pending_snapshot['grasper'], {})
+            self.assertEqual(driver.frame.step, 0)
+
+    def test_native_step_failure_stops_session_instead_of_python_only_rollback(self):
+        with CoupledSession('wall') as session:
+            context = session.input_context
+            original = session.native.check
+            def fail_step(name, *args):
+                if name == 'LCS_Step':
+                    raise RuntimeError('Injected native step failure')
+                return original(name, *args)
+            with patch.object(session.native, 'check', side_effect=fail_step):
+                with self.assertRaisesRegex(RuntimeError, 'Injected native step failure'):
+                    session.step({'grasper': {'pitch_deg': 10}}, include_surface=False)
+            self.assertTrue(session.native.closed)
+            with self.assertRaises(RuntimeError):
+                context.snapshot()
+        self.assertFalse(NativeTissue.active_session)
+
+    def test_surface_failure_after_real_physics_commit_stops_replay(self):
+        with CoupledSession('wall') as session:
+            initial = session.frame
+            context = session.input_context
+            committed = []
+            original = session.native.step_hyc
+            def record_commit(commands):
+                result = original(commands)
+                committed.append(result[2])
+                return result
+            with patch.object(session.native, 'step_hyc', side_effect=record_commit), \
+                    patch.object(session.native, 'surface', side_effect=RuntimeError('Injected surface failure')):
+                with self.assertRaisesRegex(RuntimeError, 'Injected surface failure'):
+                    session.step({'grasper': {'pitch_deg': 10}})
+            self.assertEqual(committed, [initial.native_substeps + session.settings.substeps])
+            self.assertTrue(session.native.closed)
+            with self.assertRaises(RuntimeError):
+                session.step()
+            with self.assertRaises(RuntimeError):
+                context.pending_snapshot
         self.assertFalse(NativeTissue.active_session)
 
 

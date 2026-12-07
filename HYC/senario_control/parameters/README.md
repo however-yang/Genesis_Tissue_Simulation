@@ -115,8 +115,14 @@ CudaJointAdapter 在原有初始化和命令接口处映射同一配置：
 - 旧 Python 类型/加载器入口和原生 include 继续兼容。
 - HYCtissue 的 Settings/Observation/Surface 类型仍共享老师协议；新增 load_parameters 读取统一配置但不创建物理会话。
 - 独立 CUDA 参数仍通过 SceneInput 传递，当前没有把 HYC kernels 接入主 DLL。
-- 动态输入 JSON 和默认运行输出放在 [external_io](../external_io/README.md) 的 inputs/outputs；HYC_TEST/results 保留历史结果。这些数据不属于默认参数副本。
+- 动态输入 JSON 和默认运行输出放在 [external_io](../external_io/README.md) 的 inputs/outputs；旧 HYC_TEST 结果已统一移入 [archive](../../archive/README.md)。这些数据不属于默认参数副本。
 
 ## 验证
 
 测试覆盖统一路径、重新加载、单参数跨运动/组织/CUDA 传播、组织原生接口参数映射、旧路径兼容、老师参数边界及不可用接口明确拒绝。默认 948 字节 CUDA 参数包与合并前完全一致。
+
+## 老师灯光配置补充（2026-12-06）
+
+本目录新增 render.toml（正式灯光倍率值源）、render.py（纯读取/校验）和 ui_schema.py（控件描述），供老师快照的 RenderService 与 UI.teacher 共用。当前仅支持 lighting.gain，范围 0.25–4.0，默认倍率 1.0；实际强度按老师冻结基线计算。HYC/render_contracts.py 提供共享纯数据协议。
+
+这些文件与原 config.toml 分域，不修改原 HYC 物理/器械配置或 CUDA 参数包。灯光最小闭环及 50 次实际应用验收见[记录](../../../UI/docs/teacher-light-connection-2026-12-06.md)。上文原参数目录说明保留。

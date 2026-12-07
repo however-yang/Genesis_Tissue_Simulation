@@ -33,8 +33,12 @@ def finite_vector(value, size, name):
     return tuple(finite_number(coordinate, name) for coordinate in value)
 
 
-def normalize_motion_input(payload, *, instruments=None):
+def normalize_motion_input(payload, *, instruments=None, configs=None):
     """返回独立的规范化输入；可传 {grasper:实例, scissors:实例} 校验关节范围。"""
+    if instruments is not None:
+        if configs is not None:
+            raise ValueError("Pass either instruments or configs for joint limits")
+        configs = {name: instrument.config for name, instrument in instruments.items()}
     if not isinstance(payload, Mapping) or any(not isinstance(field, str) for field in payload):
         raise ValueError("Input must be a mapping with string field names")
     unknown = set(payload) - {"grasper", "scissors", "is_cutting"}
@@ -70,11 +74,13 @@ def normalize_motion_input(payload, *, instruments=None):
                 quaternion = np.array(vector) / scale
                 vector = tuple(quaternion / np.linalg.norm(quaternion))
             output[field] = vector
-        for index, field in enumerate(ANGLE_FIELDS):
+        for field in ANGLE_FIELDS:
             if field in section:
                 angle = finite_number(section[field], f"{name}.{field}")
-                if instruments is not None:
-                    instruments[name].joints[index].validate_angle(angle)
+                if configs is not None:
+                    joint = getattr(configs[name], field.removesuffix("_deg"))
+                    if not joint.lower_deg - 1e-9 <= angle <= joint.upper_deg + 1e-9:
+                        raise ValueError(f"{name}.{field} must be in [{joint.lower_deg}, {joint.upper_deg}] degrees")
                 output[field] = angle
         normalized[name] = output
     return normalized

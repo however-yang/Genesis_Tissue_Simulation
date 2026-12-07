@@ -17,7 +17,7 @@ cd /d C:\Simulation_Study
 
 默认执行 `smoke`：Python 接口测试、3 项真实 CUDA 耦合检查、3 用户帧联合求解、Genesis 内存渲染检查，
 再检查原生子步数、实际部件变换、实际开合间隙和组织表面。它验证短全链路，不代替完整接触/切割验收。
-模板 `inputs/smoke.json` 的步数及 `dt_s` 按当前 `--steps` 与运行配置写入本次 `smoke_input.json`。
+模板 `HYC/test_scenarios/smoke.json` 的步数及 `dt_s` 按当前 `--steps` 与运行配置写入本次 `smoke_input.json`。原旋转输入也已集中到 [场景目录](/C:/Simulation_Study/HYC/test_scenarios/README.md)，旧输入路径兼容。
 原生集成 DLL 必须为 `HYC/HYCtissue/native/bin/LiverCudaSim.dll`；缺少时会明确失败，不回退到旧组织 DLL。
 
 需要编译集成 DLL 时：

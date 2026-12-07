@@ -7,7 +7,7 @@ import numpy as np
 from HYC.senario_control.external_io import load_sequence
 from HYC.senario_control.external_io.motion_input import finite_number
 from HYC.senario_control.instrument_control.instruments import Grasper, Scissors
-from HYC.senario_control.instrument_driver import MotionBridge
+from HYC.senario_control.instrument_driver import MotionBridge, input_motion
 from HYC.senario_control.parameters.instruments import load_config
 from HYC.HYCtissue.coupling import CoupledSession
 
@@ -76,13 +76,15 @@ class ExternalMotionDriver:
         if self.is_closed:
             raise RuntimeError("External motion driver is closed")
 
+    @property
+    def input_context(self):
+        self._require_open()
+        return self.bridge.input_context if self.session is None else self.session.input_context
+
     def submit(self, payload):
         """Validate and stage an input mapping without advancing the simulation."""
         self._require_open()
-        if self.session is None:
-            self.bridge.submit(payload)
-        else:
-            self.session.submit(payload)
+        return input_motion(self, payload)
 
     def step(self, payload=None, *, stage="external", include_surface=True):
         self._require_open()
@@ -96,13 +98,13 @@ class ExternalMotionDriver:
     def replay(self, path):
         """Yield one frame per sequence step; sequence dt_s must match this driver."""
         self._require_open()
-        sequence = load_sequence(path, instruments={"grasper": self.grasper, "scissors": self.scissors})
+        sequence = load_sequence(path, configs=self.input_context.configs)
         if not np.isclose(sequence["dt_s"], self.dt_s, rtol=1e-6, atol=0):
             raise ValueError("Input dt_s must match driver.dt_s; resample the input first")
         if not sequence["stages"]:
             raise ValueError("External motion replay needs at least one stage")
         for stage in sequence["stages"]:
-            self.submit(stage["input"])
+            input_motion(self, stage["input"])
             for _ in range(stage["steps"]):
                 yield self.step(stage=stage["name"])
 
@@ -110,6 +112,8 @@ class ExternalMotionDriver:
         if not self.is_closed:
             if self.session is not None:
                 self.session.close()
+            else:
+                self.bridge.close()
             self.is_closed = True
 
     def __enter__(self):
