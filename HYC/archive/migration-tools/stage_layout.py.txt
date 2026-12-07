@@ -1,0 +1,187 @@
+"""Stage the HYC layout without removing any original files."""
+import ast
+import csv
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+TARGET = ROOT / 'HYC'
+if TARGET.exists() and '--resume' not in sys.argv:
+    raise SystemExit(f'Refusing to overwrite existing destination: {TARGET}')
+TARGET.mkdir(exist_ok=True)
+if '--resume' in sys.argv:
+    assert not (TARGET / 'migration_manifest.csv').exists(), 'Completed stage cannot be resumed'
+    standalone_cache = TARGET / 'senario_control/HYC_TEST/cuda_movecontrol/build'
+    archived_cache = TARGET / 'archive/standalone-build-before-move'
+    if standalone_cache.exists():
+        assert standalone_cache.resolve().is_relative_to(TARGET) and archived_cache.resolve().is_relative_to(TARGET)
+        assert not archived_cache.exists()
+        archived_cache.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(standalone_cache), str(archived_cache))
+MAP = {
+    'endoscopic_tissue.senario_control': 'HYC.senario_control',
+    'endoscopic_tissue': 'HYC.teacher_dependencies.endoscopic_tissue',
+    'HYCtissue': 'HYC.HYCtissue',
+    'HYC_External_Driver': 'HYC.HYC_External_Driver',
+    'HYC_Genesis_TEST': 'HYC.HYC_Genesis_TEST',
+    'HYC_Kidney_TEST': 'HYC.HYC_Kidney_TEST',
+}
+DIRECTORIES = {
+    'endoscopic_tissue/senario_control': 'senario_control',
+    'HYCtissue': 'HYCtissue',
+    'HYC_External_Driver': 'HYC_External_Driver',
+    'HYC_Genesis_TEST': 'HYC_Genesis_TEST',
+    'HYC_Kidney_TEST': 'HYC_Kidney_TEST',
+    'flowcharts': 'flowcharts',
+    'endoscopic_tissue/native/vendor/cuda/HYC_movecontrol': 'native/vendor/cuda/HYC_movecontrol',
+}
+records = []
+source_to_target = {}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def copy(source, target, category):
+    source, target = source.resolve(), target.resolve()
+    assert source.is_relative_to(ROOT) and target.is_relative_to(TARGET)
+    if target.exists():
+        assert digest(source) == digest(target), target
+    else:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
+    source_to_target[source] = target
+    records.append({'category': category, 'source': source.relative_to(ROOT).as_posix(),
+                    'destination': target.relative_to(ROOT).as_posix(), 'source_sha256': digest(source)})
+
+
+for old, new in DIRECTORIES.items():
+    for source in (ROOT / old).rglob('*'):
+        if not source.is_file() or '__pycache__' in source.parts:
+            continue
+        relative = source.relative_to(ROOT / old)
+        if old == 'HYCtissue' and relative.parts[:2] == ('native', 'build'):
+            destination = TARGET / 'archive/native-build-before-move' / Path(*relative.parts[2:])
+        elif old == 'endoscopic_tissue/senario_control' and relative.parts[:3] == ('HYC_TEST', 'cuda_movecontrol', 'build'):
+            destination = TARGET / 'archive/standalone-build-before-move' / Path(*relative.parts[3:])
+        else:
+            destination = TARGET / new / relative
+        copy(source, destination, 'hyc_owned')
+
+# The teacher runtime dependency closure: copied separately, numerical defaults unchanged.
+teacher = TARGET / 'teacher_dependencies/endoscopic_tissue'
+for name in ('__init__.py', 'native_backend.py', 'grid.py', 'instrument_geometry.py',
+             'scenario.py', 'kidney.py', 'rendering.py', 'visual_surface.py'):
+    copy(ROOT / 'endoscopic_tissue' / name, teacher / name, 'teacher_dependency')
+for source in (ROOT / 'endoscopic_tissue/assets').rglob('*'):
+    if source.is_file():
+        copy(source, teacher / source.relative_to(ROOT / 'endoscopic_tissue'), 'teacher_dependency')
+copy(ROOT / 'endoscopic_tissue/native/bin-scissors/LiverCudaSim.dll',
+     teacher / 'native/bin-scissors/LiverCudaSim.dll', 'teacher_dependency')
+
+# Preserve the include dependency closure of standalone HYC CUDA under teacher_dependencies.
+include_pattern = re.compile(r'(#\s*include\s*)"([^"]+)"')
+pending = [source for source in source_to_target if source.suffix in ('.cuh', '.cu', '.h', '.cpp')
+           and 'HYCtissue' not in source.parts and 'archive' not in source_to_target[source].parts]
+visited = set()
+while pending:
+    source = pending.pop()
+    if source in visited:
+        continue
+    visited.add(source)
+    for match in include_pattern.finditer(source.read_text(encoding='utf-8-sig')):
+        dependency = (source.parent / match.group(2)).resolve()
+        if not dependency.is_file():
+            raise FileNotFoundError(f'{source}: {match.group(2)}')
+        if dependency not in source_to_target:
+            assert dependency.is_relative_to(ROOT / 'endoscopic_tissue/native'), dependency
+            destination = TARGET / 'teacher_dependencies/native' / dependency.relative_to(ROOT / 'endoscopic_tissue/native')
+            copy(dependency, destination, 'teacher_dependency')
+        pending.append(dependency)
+
+
+def mapped(name):
+    for old, new in MAP.items():
+        if name == old or name.startswith(old + '.'):
+            return new + name[len(old):]
+    return name
+
+
+def rewrite_python(source, destination):
+    text = source.read_text(encoding='utf-8-sig')
+    relative = source.relative_to(ROOT).with_suffix('')
+    module = '.'.join(relative.parts)
+    package = module.removesuffix('.__init__') if source.name == '__init__.py' else module.rpartition('.')[0]
+    lines = text.splitlines(keepends=True)
+    changes = []
+    for node in ast.walk(ast.parse(text)):
+        if isinstance(node, ast.ImportFrom) and node.level:
+            name = importlib.util.resolve_name('.' * node.level + (node.module or ''), package)
+            # Replace the import header only, retaining multiline formatting and comments.
+            index = node.lineno - 1
+            line = lines[index]
+            start = node.col_offset
+            match = re.match(r'from\s+[.\w]+\s+import', line[start:])
+            assert match, (source, line)
+            changes.append((index, start, start + match.end(), f'from {mapped(name)} import'))
+    for index, start, end, replacement in sorted(changes, reverse=True):
+        lines[index] = lines[index][:start] + replacement + lines[index][end:]
+    text = ''.join(lines)
+    # Includes dynamic module names, unittest patch targets and subprocess -m arguments.
+    for old, new in MAP.items():
+        text = re.sub(r'(?<![\w.])' + re.escape(old) + r'(?=\b)', new, text)
+    if source.relative_to(ROOT).as_posix() in ('HYC_External_Driver/run.py', 'HYC_Kidney_TEST/run.py'):
+        text = text.replace('resolve().parents[1]', 'resolve().parents[2]')
+    if source.relative_to(ROOT).as_posix() == 'HYC_Genesis_TEST/run.py':
+        text = text.replace('cwd=Path(__file__).resolve().parents[1]', 'cwd=Path(__file__).resolve().parents[2]')
+    ast.parse(text)
+    destination.write_text(text, encoding='utf-8', newline='\n')
+
+
+for record in records:
+    source = ROOT / record['source']
+    destination = ROOT / record['destination']
+    if record['category'] == 'hyc_owned' and destination.suffix == '.py' and 'archive' not in destination.parts:
+        rewrite_python(source, destination)
+    if source in visited:
+        text = source.read_text(encoding='utf-8-sig')
+        def include(match):
+            dependency = (source.parent / match.group(2)).resolve()
+            relative = os.path.relpath(source_to_target[dependency], destination.parent).replace(os.sep, '/')
+            return match.group(1) + '"' + relative + '"'
+        rewritten = include_pattern.sub(include, text)
+        if rewritten != text:
+            destination.write_text(rewritten, encoding='utf-8', newline='\n')
+    if destination.name == 'CMakeLists.txt' and 'cuda_movecontrol' in destination.parts:
+        text = destination.read_text(encoding='utf-8').replace(
+            '-m endoscopic_tissue.senario_control.', '-m HYC.senario_control.')
+        # Use the current project interpreter; uv project discovery need not be duplicated inside HYC.
+        text = text.replace('find_program(HYC_UV uv REQUIRED)',
+                            'get_filename_component(HYC_REPO "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)\n'
+                            'set(HYC_PYTHON "${HYC_REPO}/.venv/Scripts/python.exe" CACHE FILEPATH "HYC Python interpreter")')
+        text = text.replace('COMMAND "${HYC_UV}" run --no-sync python -B', 'COMMAND "${HYC_PYTHON}" -B')
+        destination.write_text(text, encoding='utf-8', newline='\n')
+    if destination.name == 'launch.json':
+        text = destination.read_text(encoding='utf-8').replace('${workspaceFolder}/../.venv', '${workspaceFolder}/../../.venv')
+        text = text.replace('"cwd": "${workspaceFolder}/.."', '"cwd": "${workspaceFolder}/../.."')
+        destination.write_text(text, encoding='utf-8', newline='\n')
+
+for package in (TARGET, TARGET / 'teacher_dependencies'):
+    (package / '__init__.py').write_text('"""HYC project and its local teacher dependency copies."""\n', encoding='utf-8')
+for record in records:
+    record['destination_sha256_at_stage'] = digest(ROOT / record['destination'])
+with (TARGET / 'migration_manifest.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+    writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+    writer.writeheader()
+    writer.writerows(records)
+(TARGET / 'migration_layout.json').write_text(json.dumps(DIRECTORIES, indent=2), encoding='utf-8')
+print(json.dumps({'files': len(records), 'hyc_owned': sum(r['category'] == 'hyc_owned' for r in records),
+                  'teacher_dependencies': sum(r['category'] == 'teacher_dependency' for r in records),
+                  'destination': str(TARGET)}, indent=2))

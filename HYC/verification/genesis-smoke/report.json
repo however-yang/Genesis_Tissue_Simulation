@@ -1,0 +1,85 @@
+{
+  "mode": "smoke",
+  "scene": "wall",
+  "started_at": "2026-11-27T16:54:47.989007+08:00",
+  "python": "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+  "config_path": "C:\\Simulation_Study\\HYC\\senario_control\\parameters\\config.toml",
+  "config_sha256": "70f0db8e54f5f8effd1ceb938112cf42c8b51494c7181003980cdaf6b5a59166",
+  "dll_path": "C:\\Simulation_Study\\HYC\\HYCtissue\\native\\bin\\LiverCudaSim.dll",
+  "dll_sha256": "6cc2f6c1765d858c15bc3fcae6540b237dcd891ffac8eff601b7601266ce5591",
+  "status": "passed",
+  "error": null,
+  "stages": [
+    {
+      "name": "python",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "HYC.senario_control.HYC_TEST.test_motion_bridge",
+        "HYC.senario_control.HYC_TEST.test_external_io",
+        "HYC.senario_control.HYC_TEST.test_parameters",
+        "HYC.senario_control.HYC_TEST.test_cuda_scene_input",
+        "-v"
+      ],
+      "return_code": 0,
+      "duration_s": 4.172000000005937,
+      "log": "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\python.log"
+    },
+    {
+      "name": "cuda_coupling",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "HYC.HYCtissue.test_coupling",
+        "-v"
+      ],
+      "return_code": 0,
+      "duration_s": 4.577999999994063,
+      "log": "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\cuda_coupling.log"
+    },
+    {
+      "name": "genesis_chain",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "HYC.HYC_Genesis_TEST.run_chain",
+        "--scene",
+        "wall",
+        "--input",
+        "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\smoke_input.json",
+        "--steps",
+        "2",
+        "--output",
+        "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\coupled"
+      ],
+      "return_code": 0,
+      "duration_s": 17.859000000011292,
+      "log": "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\genesis_chain.log"
+    },
+    {
+      "name": "feedback",
+      "command": [
+        "C:\\Simulation_Study\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "HYC.HYC_Genesis_TEST.verify_result",
+        "--output",
+        "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\coupled",
+        "--config",
+        "C:\\Simulation_Study\\HYC\\senario_control\\parameters\\config.toml",
+        "--scene",
+        "wall",
+        "--steps",
+        "2"
+      ],
+      "return_code": 0,
+      "duration_s": 1.937999999994645,
+      "log": "C:\\Simulation_Study\\HYC\\verification\\genesis-smoke\\feedback.log"
+    }
+  ]
+}

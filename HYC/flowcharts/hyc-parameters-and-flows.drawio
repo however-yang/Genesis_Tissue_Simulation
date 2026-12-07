@@ -1,0 +1,791 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-24T00:00:00.000Z" version="24.7.17" type="device" compressed="false">
+  <diagram id="parameters" name="01  参数来源与生效位置">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1530" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01  参数来源与生效位置" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=34;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="28" width="1740" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="当前代码有三类来源：TOML / 调用方输入、Python 默认值、原生适配层固定值。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="88" width="1740" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="器械与关节配置" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="场景与物理参数" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="组织、模型与实际消费位置" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <object id="motion_defaults" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;未填写字段的器械默认值&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_control / config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;grasper_config / scissors_config&lt;br&gt;默认尺寸、关节轴、偏移、范围、速度&lt;br&gt;TOML 未填写的字段从这里补齐&lt;/div&gt;&lt;/div&gt;" category="source" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py" line_1="79" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py:79" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="motion_toml" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;纯运动参数文件&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_control / configs / instruments.toml&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;底座初始位姿、尺寸与关节参数&lt;br&gt;纯运动加载器不接受 scene / physics&lt;br&gt;ExternalScene 默认另设测试台底座&lt;/div&gt;&lt;/div&gt;" category="source" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/configs/instruments.toml" line_1="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/configs/instruments.toml:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/configs/instruments.toml">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="440" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="motion_load" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;纯运动参数解析与校验&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_control / config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;load_config → MotionConfig&lt;br&gt;覆盖默认值、检查角度与几何范围&lt;br&gt;提供给 external_scene / teacher_scene&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py" line_1="129" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py:129" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="690" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scene_toml" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;组织会话的器械与场景输入&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / configs / kidney.toml&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;scene、grasper、scissors、可选 physics&lt;br&gt;也可指定其他配置文件&lt;br&gt;缺失器械字段仍取器械默认值&lt;/div&gt;&lt;/div&gt;" category="source" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/configs/kidney.toml" line_1="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/configs/kidney.toml:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/configs/kidney.toml">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="940" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scene_load" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;组织场景配置对象&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;load_config → ScenarioConfig&lt;br&gt;器械字段覆盖 instrument_control 默认值&lt;br&gt;physics 在剪刀默认值上覆盖&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py" line_1="26" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py:26" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="1190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="settings" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;基础物理默认值&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / commands.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;Settings：dt、substeps、材料与密度&lt;br&gt;器械质量、刚度、阻尼、速度、导向&lt;br&gt;力阈值用 N，几何用 cm&lt;/div&gt;&lt;/div&gt;" category="source" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/commands.py" line_1="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/commands.py:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/commands.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scissors_settings" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;剪刀模式的默认覆盖&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / cutting.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;scissors_settings()&lt;br&gt;默认 3 子步、scissors 模式&lt;br&gt;预载 5 N、剪刀开合刚度 2500&lt;/div&gt;&lt;/div&gt;" category="source" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/cutting.py" line_1="28" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/cutting.py:28" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/cutting.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="440" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="resolve" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;选择唯一物理输入并解析&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;resolve_settings()&lt;br&gt;显式 settings 与 TOML physics 二选一&lt;br&gt;都无输入：剪刀默认值 + 场景 E / 接触模式&lt;br&gt;最终夹爪长度、最大间隙服从器械配置&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py" line_1="53" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py:53" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="690" width="480" height="210" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="native_constants" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;现有组织路径的固定参数&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native_backend.py / initialize&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;夹爪：m=.02，k=1200，c=10&lt;br&gt;开合：m=.005，k=150，c=2，speed=1.2&lt;br&gt;guided=1；移动上限=spacing×.25 / N&lt;br&gt;这些项尚未统一读取同名 Settings&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_1="311" tooltip="C:/Simulation_Study/endoscopic_tissue/native_backend.py:311" link="file:///C:/Simulation_Study/endoscopic_tissue/native_backend.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="690" y="970" width="480" height="210" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="scissor_constants" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;剪刀提交时也有固定参数&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / cuda_adapter.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;ScissorsControl：jawSpeed=1.2&lt;br&gt;jawMass=.005，guided=1&lt;br&gt;刚度、预载、阈值等其余项读取 Settings&lt;br&gt;HYC 参数包目前不能代替这些设置&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py" line_1="52" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py:52" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="690" y="1250" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="geometry" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;器械网格与接触代理来源&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_geometry.py + assets / instruments&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;夹爪：gripper_cadiere_8mm.stl&lt;br&gt;剪刀：tip_179_1.obj / tip_179_2.obj&lt;br&gt;加载并生成夹爪盒、刃口、刀背、腕部代理&lt;/div&gt;&lt;/div&gt;" category="source" source_count="4" source_1="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py" line_1="34" source_2="C:/Simulation_Study/endoscopic_tissue/assets/instruments/davinci/meshes/classic/tool/gripper_cadiere_8mm.stl" line_2="1" source_3="C:/Simulation_Study/endoscopic_tissue/assets/instruments/dvrk_scissors/meshes/instruments/tip/179/tip_179_1.obj" line_3="1" source_4="C:/Simulation_Study/endoscopic_tissue/assets/instruments/dvrk_scissors/meshes/instruments/tip/179/tip_179_2.obj" line_4="1" tooltip="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py:34&#10;C:/Simulation_Study/endoscopic_tissue/assets/instruments/davinci/meshes/classic/tool/gripper_cadiere_8mm.stl:1&#10;C:/Simulation_Study/endoscopic_tissue/assets/instruments/dvrk_scissors/meshes/instruments/tip/179/tip_179_1.obj:1&#10;C:/Simulation_Study/endoscopic_tissue/assets/instruments/dvrk_scissors/meshes/instruments/tip/179/tip_179_2.obj:1" link="file:///C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="tissue" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;场景几何与场景默认物理&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;scenario.py + senario_control / kidney.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;SCISSORS_SCENES：场景、材料、接触模式&lt;br&gt;网格横向间距 SCISSORS_SPACING=.1 cm&lt;br&gt;肾脏模式替换为本层 KIDNEY 与动作序列&lt;/div&gt;&lt;/div&gt;" category="source" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/scenario.py" line_1="38" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/kidney.py" line_2="96" tooltip="C:/Simulation_Study/endoscopic_tissue/scenario.py:38&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/kidney.py:96" link="file:///C:/Simulation_Study/endoscopic_tissue/scenario.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="440" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="grid" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;组织离散与单位转换&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;grid.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;build_grid：节点、质量、固定点、连接&lt;br&gt;密度读取解析后的 Settings&lt;br&gt;METERS_PER_UNIT=.01；to_genesis 用于显示&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/grid.py" line_1="23" source_2="C:/Simulation_Study/endoscopic_tissue/grid.py" line_2="176" tooltip="C:/Simulation_Study/endoscopic_tissue/grid.py:23&#10;C:/Simulation_Study/endoscopic_tissue/grid.py:176" link="file:///C:/Simulation_Study/endoscopic_tissue/grid.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="690" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="consumers" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;当前真正消费参数的位置&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py → cuda_adapter.py → native_backend.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;SimulationInterface 创建组织会话&lt;br&gt;解析配置 + 模型几何 + 组织网格&lt;br&gt;原生初始化 / 命令转换仍保留部分固定值&lt;/div&gt;&lt;/div&gt;" category="python" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="42" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py" line_2="1" source_3="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_3="289" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:42&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py:1&#10;C:/Simulation_Study/endoscopic_tissue/native_backend.py:289" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="940" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="hyc_pack" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;另一条参数消费路径&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / hyc_movecontrol_config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;build_scene_input 读取解析后的参数&lt;br&gt;打包 HYC float32 参数与版本&lt;br&gt;目前用于独立验证，未连接组织 DLL&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/hyc_movecontrol_config.py" line_1="79" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/hyc_movecontrol_config.py:79" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/hyc_movecontrol_config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="1190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="motion_toml" target="motion_load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-0" value="覆盖字段" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="255.0" y="649.0" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="motion_defaults" target="motion_load">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="285" />
+              <mxPoint x="30" y="785" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-1" value="默认补齐" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="50.0" y="644" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="scene_toml" target="scene_load">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="motion_defaults" target="scene_load">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="285" />
+              <mxPoint x="585" y="1170" />
+              <mxPoint x="30" y="1170" />
+              <mxPoint x="30" y="1285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-3" value="器械默认值" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="272.5" y="1139" width="105.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="settings" target="scissors_settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="scissors_settings" target="resolve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-5" value="默认或 physics 基线" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="842.5" y="649.0" width="175.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="scene_load" target="resolve">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="1285" />
+              <mxPoint x="630" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-6" value="physics /&lt;br&gt;器械尺寸" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="579.0" y="1068" width="92.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="tissue" target="grid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="tissue" target="resolve">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="535" />
+              <mxPoint x="1260" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-8" value="场景 E /&lt;br&gt;contact_model" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1174.5" y="633" width="141.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="resolve" target="consumers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="795" />
+              <mxPoint x="1230" y="1035" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-9" value="已解析 Settings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1159.0" y="909" width="142.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="geometry" target="consumers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="285" />
+              <mxPoint x="1830" y="1035" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-10" value="几何" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1745.0" y="899" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="grid" target="consumers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-11" value="组织网格" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1515.0" y="899.0" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="native_constants" target="consumers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-12" value="固定值&lt;br&gt;直接传入" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1200.0" y="1058" width="90" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="scissor_constants" target="consumers">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1290" y="1345" />
+              <mxPoint x="1290" y="1035" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-13" value="剪刀固定项" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1192.5" y="1384" width="105.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="resolve" target="hyc_pack">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="795" />
+              <mxPoint x="1200" y="1285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-14" value="同一套&lt;br&gt;解析规则" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1200.0" y="1148" width="90" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="note-0" value="参数优先：显式 settings 与 TOML [physics] 不可同时提供；都未提供时采用剪刀与场景默认值。图示基于源码，不认证已加载 DLL 的构建来源。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1450" width="1740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="python-motion" name="02  外部输入 → Python 运动 → 显示与记录">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02  外部输入 → Python 运动 → 显示与记录" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=34;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="28" width="1740" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="两种测试台复用同一 MotionBridge；组织物理、CUDA 关节计算与接触反馈尚未接入。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="88" width="1740" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="输入、参数与输出" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="实际运动调用" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="模型显示与连接状态" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <object id="configuration" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;加载器械参数&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instruments.toml → instrument_control / config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;MotionConfig：底座、几何、关节配置&lt;br&gt;默认值来自 grasper_config / scissors_config&lt;br&gt;ExternalScene 可用 --config 替换&lt;/div&gt;&lt;/div&gt;" category="source" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/configs/instruments.toml" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py" line_2="129" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/configs/instruments.toml:1&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/config.py:129" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/configs/instruments.toml">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="runtime" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;外部目标、速度与时间步&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;external_scene_inputs.json / sample_inputs.json&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;JSON：目标角、底座命令、速度、剪切许可&lt;br&gt;dt_s 与阶段 steps 由输入文件给定&lt;br&gt;手动 UI 使用 external_scene 的 --dt&lt;/div&gt;&lt;/div&gt;" category="source" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene_inputs.json" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/sample_inputs.json" line_2="1" source_3="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py" line_3="371" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene_inputs.json:1&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/sample_inputs.json:1&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py:371" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene_inputs.json">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="450" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="layout" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;测试台底座与时钟规则&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;external_scene.py / reset_motion、advance&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;默认底座：[-2,2,2] 与 [-2,-2,2] cm&lt;br&gt;--native-layout 保留配置的初始底座&lt;br&gt;显示约 30 Hz；模拟时间按外部 dt 累加&lt;/div&gt;&lt;/div&gt;" category="data" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py" line_1="145" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py" line_2="227" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py:145&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py:227" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#eef1f5;strokeColor=#778497;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="710" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="record" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;可序列化状态与最近历史&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;external_scene.py / save&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;MotionBridge.snapshot：控制角与目标位姿&lt;br&gt;测试台额外记录步数、dt 与模拟时间&lt;br&gt;最近 1800 帧 → results/external_motion.json&lt;/div&gt;&lt;/div&gt;" category="data" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py" line_1="350" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py" line_2="153" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py:350&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py:153" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#eef1f5;strokeColor=#778497;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="1010" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="session" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;测试调用方创建器械与驱动&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;external_scene.py 或 teacher_scene.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;Grasper(config.grasper)、Scissors(config.scissors)&lt;br&gt;MotionBridge 绑定已有实例&lt;br&gt;界面 / JSON 调度、计时均由调用方负责&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/teacher_scene.py" line_2="101" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py:1&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/teacher_scene.py:101" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="bridge" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;校验、暂存与消费输入&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_driver / motion_bridge.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;submit 只暂存；step(dt_s) 才消费&lt;br&gt;积分世界线速度与角速度&lt;br&gt;设置底座、关节目标与剪切许可&lt;br&gt;然后各推进一次 instrument.advance&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py" line_1="104" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py:104" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="450" width="480" height="210" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="advance" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;CPU 关节限速与父子变换&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instruments.py + articulation.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;当前角度按 max_speed_deg_s×dt 接近目标&lt;br&gt;Roll → Pitch → Yaw → 两瓣半开角&lt;br&gt;控制角与组织受力结果是不同状态&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py" line_1="105" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/articulation.py" line_2="48" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py:105&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/articulation.py:48" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="740" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="pose" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;计算目标部件位姿&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_control / instruments.py / pose&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;shaft、roll、pitch、yaw、upper/lower_jaw&lt;br&gt;gap=2×jaw_length×sin(opening/2)&lt;br&gt;输出杆端点与目标铰点；未读取组织反馈&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py" line_1="110" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py:110" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="1010" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="meshes" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;加载可见网格&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;instrument_geometry.py + assets / instruments&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;load_grasper / load_scissors / load_davinci_wrist&lt;br&gt;坐标变换与尺寸缩放&lt;br&gt;提供夹爪、剪刀与腕部显示网格&lt;/div&gt;&lt;/div&gt;" category="source" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py" line_1="34" source_2="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py" line_2="126" source_3="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py" line_3="159" tooltip="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py:34&#10;C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py:126&#10;C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py:159" link="file:///C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="mpl" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;Matplotlib 三维测试台&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC_TEST / external_scene.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;update_display 用 instrument.pose() 放置部件&lt;br&gt;显示腕部、局部轴、轨迹、角度与间隙&lt;br&gt;地面和参考圆环只用于观察&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py" line_1="291" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py:291" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/external_scene.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="450" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="genesis" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;老师渲染器的运动测试&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;teacher_scene.py → rendering.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;TeacherMotionView 按关节变换放置网格&lt;br&gt;复用 EndoscopicView / Genesis 显示&lt;br&gt;移除组织背景；不会运行组织求解器&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/teacher_scene.py" line_1="72" source_2="C:/Simulation_Study/endoscopic_tissue/rendering.py" line_2="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/teacher_scene.py:72&#10;C:/Simulation_Study/endoscopic_tissue/rendering.py:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/teacher_scene.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="740" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="missing" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;尚未连接组织会话&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py / SimulationInterface&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;两个测试台都没有绑定 SimulationInterface&lt;br&gt;尚无 Observation / Surface 实际反馈显示&lt;br&gt;不能直接串联 bridge.step 与 step_joints&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="131" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:131" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="1010" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="configuration" target="session">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="session" target="bridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="runtime" target="bridge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-2" value="JSON / UI 指令" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="540.5" y="509" width="139.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="layout" target="session">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="805" />
+              <mxPoint x="630" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-3" value="ExternalScene&lt;br&gt;底座设置" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="548.5" y="385" width="133.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="bridge" target="advance">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-4" value="一个外部 dt" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="875.0" y="689.0" width="110.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="advance" target="pose">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="bridge" target="record">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="555" />
+              <mxPoint x="660" y="1105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-6" value="snapshot / frame" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="541.5" y="944" width="157.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="pose" target="mpl">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="1105" />
+              <mxPoint x="1230" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-7" value="目标位姿&lt;br&gt;到 Matplotlib" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1176.0" y="943" width="128.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="pose" target="genesis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="1105" />
+              <mxPoint x="1260" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-8" value="目标位姿&lt;br&gt;到 Genesis" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1192.0" y="1143" width="106.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="meshes" target="mpl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="meshes" target="genesis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1830" y="285" />
+              <mxPoint x="1830" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-10" value="网格资产" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1715.0" y="689" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#be615b;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#be615b;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="bridge" target="missing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="555" />
+              <mxPoint x="1200" y="1240" />
+              <mxPoint x="1290" y="1240" />
+              <mxPoint x="1290" y="1105" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-11" value="外部输入 → 组织会话：未实现" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1044.5" y="1254" width="251.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="note-0" value="submit 不推进任何器械；step 会积分底座并推进 CPU 关节。未来接入组织需拆分“消费输入 / 应用目标”和“关节推进”，由同一会话统一 dt。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1320" width="1740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tissue-physics" name="03  Python 关节目标 → 现有组织物理 → 实际反馈">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2040" pageHeight="1790" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03  Python 关节目标 → 现有组织物理 → 实际反馈" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=34;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="28" width="1920" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="当前关节控制路径：CPU 运动学驱动末端目标，原生求解器负责实际平移、间隙、组织接触与切割。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="88" width="1920" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="Python 会话与控制" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="500" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="DLL 封装与帧级操作" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="145" width="540" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="原生子步与组织求解" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="145" width="540" height="36" as="geometry" />
+        </mxCell>
+        <object id="inputs" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;配置、组织与模型参数&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;config.py / scenario.py / kidney.py / grid.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;ScenarioConfig + resolve_settings&lt;br&gt;组织网格、器械配置与模型几何&lt;br&gt;初始 pose 或场景首阶段命令&lt;/div&gt;&lt;/div&gt;" category="source" source_count="4" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/scenario.py" line_2="74" source_3="C:/Simulation_Study/endoscopic_tissue/senario_control/kidney.py" line_3="1" source_4="C:/Simulation_Study/endoscopic_tissue/grid.py" line_4="176" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py:1&#10;C:/Simulation_Study/endoscopic_tissue/scenario.py:74&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/kidney.py:1&#10;C:/Simulation_Study/endoscopic_tissue/grid.py:176" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="190" width="500" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="initialize" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;创建单个原生组织会话&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py → cuda_adapter.py → native_backend.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;器械创建 → 组织 / 物理 / 切割初始化&lt;br&gt;设置模型代理、初始目标和固定动力学参数&lt;br&gt;初始化已执行一次 LCS_Step + Finalize&lt;br&gt;单进程单会话；close 后方可重建&lt;/div&gt;&lt;/div&gt;" category="python" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="42" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py" line_2="33" source_3="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_3="289" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:42&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py:33&#10;C:/Simulation_Study/endoscopic_tissue/native_backend.py:289" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="730" y="190" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="build" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;组织 DLL 的构建与选择&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native / CMakeLists.txt + native_backend.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;构建目标：LiverCudaSim.dll；默认输出 native/bin&lt;br&gt;Python 默认加载 native/bin-scissors 的 DLL&lt;br&gt;可用 dll_path 覆盖；本图未核验 DLL 构建来源&lt;/div&gt;&lt;/div&gt;" category="source" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/CMakeLists.txt" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_2="19" tooltip="C:/Simulation_Study/endoscopic_tissue/native/CMakeLists.txt:1&#10;C:/Simulation_Study/endoscopic_tissue/native_backend.py:19" link="file:///C:/Simulation_Study/endoscopic_tissue/native/CMakeLists.txt">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="190" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="control" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;一帧只推进一次 CPU 关节&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py / step_joints&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;调用方 set_joint_targets / set_base_pose&lt;br&gt;两把器械 advance(settings.dt)&lt;br&gt;pose → JointCommand（含剪切许可）&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="131" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py" line_2="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:131&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="450" width="500" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="adapter" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;预载限制与命令转换&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;senario_control / cuda_adapter.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;limit_joint_command 限制剪刀目标偏移&lt;br&gt;command 转成夹爪、剪刀末端与代理参数&lt;br&gt;LCS_SetGraspTool / LCS_SetScissors&lt;br&gt;实际状态仍由组织求解器持有&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py" line_1="44" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py" line_2="52" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py:44&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py:52" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="710" width="500" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="legacy" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;已有末端脚本的另一入口&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py + smoothing.py + motion_feedback.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;显式 Command → step / run_stages&lt;br&gt;插值、退刀起点与驱动预载限制&lt;br&gt;使用同一 native.step；不是 HYC CUDA 路径&lt;/div&gt;&lt;/div&gt;" category="python" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="104" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/smoothing.py" line_2="32" source_3="C:/Simulation_Study/endoscopic_tissue/senario_control/motion_feedback.py" line_3="29" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:104&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/smoothing.py:32&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/motion_feedback.py:29" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="970" width="500" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="native_step" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;外层物理帧调用&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native_backend.py / step&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;command(applied) → 设置重力 ramp&lt;br&gt;LCS_Step(settings.dt)&lt;br&gt;随后 Finalize、接触细化、实际状态回读&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_1="375" tooltip="C:/Simulation_Study/endoscopic_tissue/native_backend.py:375" link="file:///C:/Simulation_Study/endoscopic_tissue/native_backend.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="730" y="710" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="abi" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;现有 DLL 的导出接口&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native/vendor/src/plugin_api.cpp&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;LCS_Step：准备接触表面 → physics_step&lt;br&gt;提交夹持拓扑 → 更新组织局部旋转&lt;br&gt;导出目标提交、状态与表面回读接口&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp" line_1="125" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp:125" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="730" y="970" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="frame" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;帧 dt 与统一子步循环&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native/vendor/cuda/physics.cu&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;physics_step(dt) → xpbd_begin_frame(dt)&lt;br&gt;固定 N 子步，h=dt/N&lt;br&gt;每个子步后调用 cut_ribbon_tick&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/physics.cu" line_1="331" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/physics.cu:331" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/physics.cu">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="450" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="prediction" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;子步目标与原有器械预测&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;xpbd_solver.cu + grasp / tool_coupling.cuh&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;xpbd_substep：夹爪目标按子步插值并预测&lt;br&gt;unifiedSubstep：配置并预测剪刀&lt;br&gt;d_coupledTool / d_bladeBody 是实际工具状态&lt;br&gt;平移、开合弹簧与有效逆质量参与求解&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu" line_1="3460" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu" line_2="3050" source_3="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh" line_3="1" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu:3460&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu:3050&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh:1" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="710" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="solve" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;与组织共同迭代修正&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native/vendor/cuda/xpbd/xpbd_solver.cu&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;统一材料求解、接触、夹持、组织变形&lt;br&gt;持续修正实际工具位置与实际间隙&lt;br&gt;腕部 Roll / Pitch / Yaw 仍为指定运动学方向&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu" line_1="3050" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu:3050" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="970" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="cut" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;子步载荷、实际刃口与切割&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;pressure_blade.cuh + cut.cu + dc_recon.cu&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;实际双刃载荷、挤压阶段、刃口扫掠&lt;br&gt;切割 / 拓扑变化 → 必要时重建表面&lt;br&gt;下一子步前重绑定接触；实际位移回写速度&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="4" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/cutting/pressure_blade.cuh" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/cut.cu" line_2="1303" source_3="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/dc_recon.cu" line_3="1" source_4="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu" line_4="3436" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/cutting/pressure_blade.cuh:1&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/cut.cu:1303&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/dc_recon.cu:1&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu:3436" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/cutting/pressure_blade.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1440" y="1230" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="finalize" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;帧末最终状态与表面回读&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native_backend.py + plugin_api.cpp&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;LCS_Finalize → LCS_RefineContactSurface&lt;br&gt;observe：实际铰点、间隙、节点与载荷&lt;br&gt;surface：读取变形 / 切割后的表面&lt;/div&gt;&lt;/div&gt;" category="python" source_count="4" source_1="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_1="375" source_2="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_2="388" source_3="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_3="434" source_4="C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp" line_4="159" tooltip="C:/Simulation_Study/endoscopic_tissue/native_backend.py:375&#10;C:/Simulation_Study/endoscopic_tissue/native_backend.py:388&#10;C:/Simulation_Study/endoscopic_tissue/native_backend.py:434&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp:159" link="file:///C:/Simulation_Study/endoscopic_tissue/native_backend.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="730" y="1230" width="540" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="feedback" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;实际反馈与控制状态分开保存&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py / update_joint_feedback&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;grasper.observe / scissors.observe&lt;br&gt;不覆盖关节控制角和关节目标&lt;br&gt;SimulationState：requested、command、observation&lt;/div&gt;&lt;/div&gt;" category="python" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="125" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py" line_2="149" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:125&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_control/instruments.py:149" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="1230" width="500" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="output" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;调用方读取 / 显示 / 记录&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;simulator.py / SimulationState、surface&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;include_surface=True 可随步读取表面&lt;br&gt;显示实际铰点、间隙与组织应使用反馈&lt;br&gt;外部测试台目前尚未消费这份结果&lt;/div&gt;&lt;/div&gt;" category="data" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_1="27" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py" line_2="197" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:27&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py:197" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/simulator.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#eef1f5;strokeColor=#778497;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="1490" width="500" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="inputs" target="initialize">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="build" target="initialize">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-1" value="加载选定 DLL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1288.0" y="259" width="124.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="initialize" target="control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="285" />
+              <mxPoint x="650" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-2" value="绑定会话器械" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="584.0" y="409" width="122.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="control" target="adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-3" value="JointCommand" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="238.5" y="664.0" width="143.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="adapter" target="native_step">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-4" value="applied target" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="577.5" y="779" width="135.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="legacy" target="native_step">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="1065" />
+              <mxPoint x="680" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-5" value="末端 Command" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="593.5" y="929" width="143.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="native_step" target="abi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-6" value="LCS_Step(dt)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="938.0" y="924.0" width="124.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="abi" target="frame">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="1065" />
+              <mxPoint x="1360" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-7" value="进入子步循环" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1284.0" y="624" width="122.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="frame" target="prediction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-8" value="每子步 h" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1665.0" y="664.0" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="prediction" target="solve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="solve" target="cut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="cut" target="frame">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2010" y="1325" />
+              <mxPoint x="2010" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-11" value="下一子步 /&lt;br&gt;拓扑更新" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1865.0" y="1173" width="100.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="cut" target="finalize">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-12" value="N 个子步结束" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1298.0" y="1294" width="124.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="finalize" target="feedback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-13" value="Observation" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="580.4921875" y="1294" width="119.015625" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="feedback" target="output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="feedback" target="control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="1325" />
+              <mxPoint x="30" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-15" value="下帧反馈 / 预载参考" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="78.5" y="1181" width="173.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="note-0" value="实际工具位置、间隙、速度与接触状态由原有求解器负责；HYC 输出尚未进入这些子步。组织表面与工具反馈应在帧末处理完成后显示。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="730" y="1510" width="1250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="note-1" value="重置目前应关闭后重建会话，或扩展原生重置接口。初始化物理步与用户后续 step 的计数需区分。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="730" y="1600" width="1250" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="hyc-cuda" name="04  HYC CUDA 独立验证与未接通的位置">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04  HYC CUDA 独立验证与未接通的位置" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=34;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="28" width="1740" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="这里构建的是独立验证程序；没有替换或扩展现有组织 DLL。虚线只表示建议接入位置。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="88" width="1740" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-0" value="参数打包与独立构建" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-1" value="独立示例实际执行顺序" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-2" value="主求解器与缺失连接" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#1b2c42;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="145" width="480" height="36" as="geometry" />
+        </mxCell>
+        <object id="resolved" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;与组织会话共用参数解析&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;configs/kidney.toml → config.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;ScenarioConfig + resolve_settings&lt;br&gt;网格间距与 instrument_geometry 的模型数据&lt;br&gt;不是从 MotionBridge 的暂存输入直接读取&lt;/div&gt;&lt;/div&gt;" category="source" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/configs/kidney.toml" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/config.py" line_2="53" source_3="C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py" line_3="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/configs/kidney.toml:1&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/config.py:53&#10;C:/Simulation_Study/endoscopic_tissue/instrument_geometry.py:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/configs/kidney.toml">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="pack" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;打包 HYC 参数协议&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;hyc_movecontrol_config.py / build_scene_input&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;SceneInput：ABI=1，dt，substeps，两把器械&lt;br&gt;关节、几何、平移 / 开合动力学参数&lt;br&gt;float32、int32；输入结构共 948 bytes&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/hyc_movecontrol_config.py" line_1="79" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/hyc_movecontrol_config.py:79" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/hyc_movecontrol_config.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="440" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="binary" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;生成独立示例输入文件&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC_TEST / prepare_cuda_movecontrol.py&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;加载场景配置并调用 build_scene_input&lt;br&gt;将参数写成 scene-input.bin&lt;br&gt;不创建 CUDA 组织物理会话&lt;/div&gt;&lt;/div&gt;" category="data" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/prepare_cuda_movecontrol.py" line_1="10" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/prepare_cuda_movecontrol.py:10" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/prepare_cuda_movecontrol.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#eef1f5;strokeColor=#778497;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="690" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="standalone_build" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;单独编译示例与检查程序&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC_TEST / cuda_movecontrol / CMakeLists.txt&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;hyc_movecontrol_example / hyc_movecontrol_check&lt;br&gt;生成 scene-input.bin 的依赖任务&lt;br&gt;不会构建或替换 LiverCudaSim.dll&lt;/div&gt;&lt;/div&gt;" category="source" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/CMakeLists.txt" line_1="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/CMakeLists.txt:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/CMakeLists.txt">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e9f2fc;strokeColor=#407aaf;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="940" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="output" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;独立状态输出&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;cuda_movecontrol / example.cu&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;回读状态与 status，检查 CUDA 错误&lt;br&gt;当前 command 为配置的 initialCommand&lt;br&gt;最后释放 deviceConfigs / Commands / States&lt;/div&gt;&lt;/div&gt;" category="data" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/example.cu" line_1="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/example.cu:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/example.cu">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#eef1f5;strokeColor=#778497;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="60" y="1190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="example" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;读取参数并拥有独立子步循环&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;cuda_movecontrol / example.cu&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;读取 scene-input.bin → 检查时间与配置&lt;br&gt;分配并上传器械 GPU 状态 / 命令&lt;br&gt;独立执行一帧 input.substeps 个 h&lt;/div&gt;&lt;/div&gt;" category="python" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/example.cu" line_1="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/example.cu:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/HYC_TEST/cuda_movecontrol/example.cu">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#e8f5ed;strokeColor=#4b8063;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="init" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;配置转换、校验与器械初始化&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC / scene_input.cuh + config.cuh + tool_coupling.cuh&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;示例在 host 调用 configFromSceneInput&lt;br&gt;k_InitializeInstruments 创建初始控制角 / 位姿&lt;br&gt;另有 k_LoadSceneInputs 供设备端转换&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/scene_input.cuh" line_1="45" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/config.cuh" line_2="1" source_3="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh" line_3="35" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/scene_input.cuh:45&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/config.cuh:1&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh:35" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/scene_input.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="440" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="kinematics" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;每个独立子步的控制角与目标&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC_movecontrol / joints.cuh&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;advanceJoint：关节限速&lt;br&gt;forwardKinematics：父子链正运动学&lt;br&gt;toolPose：转成 XpbdToolState 末端目标&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="1" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh" line_1="22" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh:22" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="690" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="predict" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;独立的平移与开合预测&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC_movecontrol / translation.cuh&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;predictInstrument 内调用 predictTool&lt;br&gt;隐式弹簧、预载、guided 与有效逆质量&lt;br&gt;此处有外部组织接触占位，未执行组织求解&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/translation.cuh" line_1="13" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh" line_2="50" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/translation.cuh:13&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh:50" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/translation.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="940" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="sync" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;应用修正、同步实际部件与回写速度&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC / tool_coupling.cuh + joints.cuh&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;k_ApplyInstruments：应用 delta / gapDelta&lt;br&gt;synchronizeLinks：实际铰点 / 间隙重建部件&lt;br&gt;k_EndInstruments：按最终位移回写速度&lt;/div&gt;&lt;/div&gt;" category="cuda" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh" line_1="80" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh" line_2="62" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh:80&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh:62" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/tool_coupling.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff1df;strokeColor=#af7939;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="690" y="1190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="dll" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;现有组织 DLL 的独立构建&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;native / CMakeLists.txt + plugin_api.cpp&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;当前组织目标仍是 LiverCudaSim.dll&lt;br&gt;尚无 HYC 初始化 / 提交 / 回读导出协议&lt;br&gt;源码主路径没有包含并调用 HYC 模块&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/CMakeLists.txt" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp" line_2="1" tooltip="C:/Simulation_Study/endoscopic_tissue/native/CMakeLists.txt:1&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/src/plugin_api.cpp:1" link="file:///C:/Simulation_Study/endoscopic_tissue/native/CMakeLists.txt">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="runtime_api" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;外部运行时协议尚未接通&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;MotionBridge / CudaJointAdapter / NativeTissue&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;需要提交底座、目标角、剪切许可与回读状态&lt;br&gt;需要统一初始化、重置、关闭、错误清理&lt;br&gt;需要停用同一关节的 CPU 重复推进&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="3" source_1="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py" line_2="1" source_3="C:/Simulation_Study/endoscopic_tissue/native_backend.py" line_3="1" tooltip="C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py:1&#10;C:/Simulation_Study/endoscopic_tissue/senario_control/cuda_adapter.py:1&#10;C:/Simulation_Study/endoscopic_tissue/native_backend.py:1" link="file:///C:/Simulation_Study/endoscopic_tissue/senario_control/instrument_driver/motion_bridge.py">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="440" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="main_substep" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;建议的第一阶段 CUDA 接入点&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;xpbd_solver.cu / xpbd_substep、unifiedSubstep&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;每物理子步执行 HYC 关节限速与 FK&lt;br&gt;设备端目标交给原有夹爪 / 剪刀预测&lt;br&gt;替换对应目标插值；保留统一接触与切割&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu" line_1="3460" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu" line_2="3050" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu:3460&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu:3050" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/xpbd/xpbd_solver.cu">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="690" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="state" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;两种 CoupledTool 需显式适配&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;原生 grasp / tool_coupling.cuh 与 HYC / state.cuh&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;主状态：d_coupledTool 与 d_bladeBody&lt;br&gt;HYC 类型独立，不能直接做指针强转&lt;br&gt;不能用帧末一次修正复制替代接触迭代&lt;/div&gt;&lt;/div&gt;" category="pending" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh" line_1="1" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/state.cuh" line_2="1" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh:1&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/state.cuh:1" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#fff0ef;strokeColor=#be615b;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="940" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="joint_dynamics" label="&lt;div style=&quot;text-align:left;font-family:Microsoft YaHei;line-height:1.4&quot;&gt;&lt;div style=&quot;font-size:21px;font-weight:bold&quot;&gt;当前能力边界&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#52647b;margin-top:6px&quot;&gt;HYC / joints.cuh + 原生器械模型&lt;/div&gt;&lt;div style=&quot;font-size:17px;margin-top:10px&quot;&gt;Roll / Pitch / Yaw 是运动学控制角&lt;br&gt;组织可阻挡实际平移与开合&lt;br&gt;阻力若要改变关节角，需关节力矩 / 惯性耦合&lt;/div&gt;&lt;/div&gt;" category="data" source_count="2" source_1="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh" line_1="22" source_2="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh" line_2="1" tooltip="C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh:22&#10;C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/grasp/tool_coupling.cuh:1" link="file:///C:/Simulation_Study/endoscopic_tissue/native/vendor/cuda/HYC_movecontrol/joints.cuh">
+          <mxCell style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=16;fillColor=#eef1f5;strokeColor=#778497;strokeWidth=1.5;fontColor=#1b2c42;fontFamily=Microsoft YaHei;fontSize=17;" vertex="1" parent="1">
+            <mxGeometry x="1320" y="1190" width="480" height="190" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="resolved" target="pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="pack" target="binary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="binary" target="example">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="785" />
+              <mxPoint x="600" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-2" value="scene-input.bin" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="542.0" y="399" width="146.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="standalone_build" target="example">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="1035" />
+              <mxPoint x="630" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-3" value="编译独立程序" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="559.0" y="894" width="122.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="example" target="init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="init" target="kinematics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="kinematics" target="predict">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="predict" target="sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-7" value="组织接触占位后" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="860.5" y="1149.0" width="139.0" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#53687f;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#53687f;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=1;entryPerimeter=1;" edge="1" parent="1" source="sync" target="output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-8" value="状态回读" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="575.0" y="1254" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#be615b;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#be615b;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="example" target="runtime_api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="285" />
+              <mxPoint x="1230" y="535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label-9" value="未使用运行时&lt;br&gt;组织协议" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1179.0" y="385" width="122.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#be615b;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#be615b;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="kinematics" target="main_substep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-10" value="关节 / FK&lt;br&gt;尚未接入" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1199.5" y="763" width="91.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#be615b;strokeWidth=1.6;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#be615b;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=1;entryPerimeter=1;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="predict" target="state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label-11" value="完整预测适配&lt;br&gt;尚未接入" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontColor=#1b2c42;fillColor=#ffffff;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1184.0" y="1013" width="122.0" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="note-0" value="实施顺序建议：先接通外部输入与组织反馈，再把 HYC 关节计算放入原生子步，最后按需要统一平移 / 开合预测。虚线均非现有运行连接。" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#1b2c42;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1440" width="1740" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,56 @@
+{
+  "dt_s": 0.016666666666666666,
+  "stages": [
+    {
+      "name": "bench_start",
+      "steps": 60,
+      "input": {
+        "grasper": {"base_position_cm": [-2, 2, 2], "base_quaternion_xyzw": [0, 0, 0, 1], "opening_deg": 20},
+        "scissors": {"base_position_cm": [-2, -2, 2], "base_quaternion_xyzw": [0, 0, 0, 1], "opening_deg": 60},
+        "is_cutting": false
+      }
+    },
+    {
+      "name": "world_translation",
+      "steps": 60,
+      "input": {
+        "grasper": {"linear_velocity_cm_s": [1, 0, 0]},
+        "scissors": {"linear_velocity_cm_s": [1, 0, 0]}
+      }
+    },
+    {
+      "name": "wrist_articulation",
+      "steps": 60,
+      "input": {
+        "grasper": {"linear_velocity_cm_s": [0, 0, 0], "roll_deg": 45, "pitch_deg": 30, "yaw_deg": -25},
+        "scissors": {"linear_velocity_cm_s": [0, 0, 0], "roll_deg": -45, "pitch_deg": -30, "yaw_deg": 25}
+      }
+    },
+    {
+      "name": "world_rotation",
+      "steps": 60,
+      "input": {
+        "grasper": {"angular_velocity_deg_s": [0, 0, 30]},
+        "scissors": {"angular_velocity_deg_s": [0, 0, -30]}
+      }
+    },
+    {
+      "name": "close_jaws",
+      "steps": 90,
+      "input": {
+        "grasper": {"angular_velocity_deg_s": [0, 0, 0], "opening_deg": 0},
+        "scissors": {"angular_velocity_deg_s": [0, 0, 0], "opening_deg": 0},
+        "is_cutting": true
+      }
+    },
+    {
+      "name": "reopen_and_return_wrist",
+      "steps": 90,
+      "input": {
+        "grasper": {"roll_deg": 0, "pitch_deg": 0, "yaw_deg": 0, "opening_deg": 20},
+        "scissors": {"roll_deg": 0, "pitch_deg": 0, "yaw_deg": 0, "opening_deg": 60},
+        "is_cutting": false
+      }
+    }
+  ]
+}
